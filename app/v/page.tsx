@@ -214,13 +214,13 @@ export default function VariantsHubPage() {
           </div>
           <h1>
             {isRu
-              ? '3 варианта сайта + 6 рабочих прототипов режимов'
-              : '3 site landings + 6 interactive mode prototypes'}
+              ? '15 рабочих прототипов YesYes · от лендингов до админки'
+              : '15 live YesYes prototypes · from landings to admin'}
           </h1>
           <p className="hub-lead">
             {isRu
-              ? 'Все 14 страниц работают на реальной колоде (340 карт), переключаются между RU/EN и ₽/€ и подключены к живому детектору региона РФ под VPN.'
-              : 'All 14 prototypes share your 340-card deck, instant RU/EN and ₽/€ switching, and the live Geo/VPN detector.'}
+              ? 'Все 15 страниц работают на реальной колоде (340 карт), переключаются между RU/EN и ₽/€, подключены к живому детектору РФ под VPN, трекеру событий и мультирегионному куки-баннеру.'
+              : 'All 15 prototypes share your 340-card deck, instant RU/EN and ₽/€ switching, live Geo/VPN detection, real-time analytics, and multi-region cookie compliance.'}
           </p>
         </section>
 
@@ -367,6 +367,30 @@ export default function VariantsHubPage() {
               </Link>
             </article>
           ))}
+        </section>
+
+
+        {/* Section 4: Page #15 — Admin, Analytics & Multi-Region Cookies */}
+        <div className="hub-section-head">
+          <h2>{isRu ? 'Аналитика, админка и куки (№ 15)' : 'Admin, Analytics & Cookies (#15)'}</h2>
+          <span>{isRu ? 'Live-трекер · Воронка · GDPR / 152-ФЗ / 99-З / CCPA' : 'Live Tracker · Funnel · 5 Legal Regimes'}</span>
+        </div>
+
+        <section className="hub-admin-highlight">
+          <div>
+            <span className="hub-mode-badge">
+              {isRu ? 'Прототип 15 · Пульт основателя' : 'Prototype 15 · Founder Command Center'}
+            </span>
+            <h3>{isRu ? 'Админка аналитики, воронка уходов и мультирегионные куки' : 'Analytics Admin, Exit Funnel & Multi-Region Cookies'}</h3>
+            <p>
+              {isRu
+                ? 'Сбор твоих реальных кликов, скролла и уходов в localStorage, A/B-сравнение лендингов, лаборатория куки-баннера для ЕС/РФ/VPN/РБ/США, генератор промокодов и таблица B2B-партнёров.'
+                : 'Real client-side event tracker (localStorage), 6-step funnel & exit screens, landing A/B comparison, 5-region cookie compliance lab, access code generator, and B2B partner RevShare table.'}
+            </p>
+          </div>
+          <Link href="/v/admin/" className="hub-card-cta" style={{ whiteSpace: 'nowrap' }}>
+            {isRu ? 'Открыть /v/admin/ →' : 'Open /v/admin/ →'}
+          </Link>
         </section>
 
         <section className="hub-footer-bar">

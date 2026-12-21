@@ -14,6 +14,7 @@ import {
 } from './geo-vpn';
 
 const PRESET_KEY = 'yesyes_variant_preset_v1';
+export const GEO_PRESET_EVENT = 'yesyes:geo-preset';
 
 const SSR_DEFAULT_SIGNALS: GeoSignals = {
   browserTimeZone: 'UTC',
@@ -57,6 +58,16 @@ export function useVariantGeo(): VariantGeoState {
       // ignore storage errors
     }
 
+    const onExternalPreset = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ presetId?: PresetId }>).detail;
+      if (detail?.presetId && (detail.presetId === 'live' || detail.presetId in SIMULATION_SIGNALS)) {
+        setPresetIdState(detail.presetId);
+        setLangOverride(null);
+        setCurrencyOverride(null);
+      }
+    };
+    window.addEventListener(GEO_PRESET_EVENT, onExternalPreset);
+
     let cancelled = false;
     fetchIpGeo(3000).then((ipPart) => {
       if (cancelled) return;
@@ -64,6 +75,7 @@ export function useVariantGeo(): VariantGeoState {
     });
     return () => {
       cancelled = true;
+      window.removeEventListener(GEO_PRESET_EVENT, onExternalPreset);
     };
   }, []);
 
@@ -80,6 +92,9 @@ export function useVariantGeo(): VariantGeoState {
       sessionStorage.setItem(PRESET_KEY, id);
     } catch {
       // ignore
+    }
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(GEO_PRESET_EVENT, { detail: { presetId: id } }));
     }
   };
 

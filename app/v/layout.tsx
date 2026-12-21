@@ -1,8 +1,10 @@
 import './variants.css';
 import './modes.css';
 import './wave2.css';
+import './admin/admin.css';
 import type { Metadata, Viewport } from 'next';
 import { SITE, BASE } from '../../lib/seo';
+import { CookieConsent } from '../../components/CookieConsent';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -30,7 +32,10 @@ export default function VariantsLayout({ children }: { children: React.ReactNode
           rel="stylesheet"
         />
       </head>
-      <body className="v-body">{children}</body>
+      <body className="v-body">
+        {children}
+        <CookieConsent />
+      </body>
     </html>
   );
 }
