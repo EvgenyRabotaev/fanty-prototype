@@ -1,5 +1,6 @@
 import './variants.css';
 import './modes.css';
+import './wave2.css';
 import type { Metadata, Viewport } from 'next';
 import { SITE, BASE } from '../../lib/seo';
 

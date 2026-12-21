@@ -140,6 +140,69 @@ export default function VariantsHubPage() {
     },
   ];
 
+  const growthPrototypes = [
+    {
+      href: '/v/aviasales/',
+      icon: '✈️',
+      badgeRu: 'PR · Виральность · Stories',
+      badgeEn: 'PR · Viral · Stories',
+      titleRu: 'Генератор намёков и мемов (Aviasales)',
+      titleEn: 'Aviasales-Style Hint & Spark Studio',
+      descRu:
+        'Генератор дерзких намёков партнёру, «Калькулятор скуки в паре» и случайный фант-мем — с рендером PNG 1080×1920 для Stories.',
+      descEn:
+        'Witty partner hints, Couple Spark Meter sliders, and instant cheeky dares — with live 1080×1920 Stories PNG export.',
+    },
+    {
+      href: '/v/b2b-hotel/',
+      icon: '🏨',
+      badgeRu: 'B2B · White-Label · 30% RevShare',
+      badgeEn: 'B2B · White-Label · 30% RevShare',
+      titleRu: 'Демо для бутик-отелей и глэмпингов',
+      titleEn: 'B2B Boutique Hotel & Glamping Demo',
+      descRu:
+        'Живой кастомайзер бренда отеля, печатный QR-тейблтент на тумбочку и калькулятор пассивного дохода (₽ / €).',
+      descEn:
+        'Live hotel brand customizer, printable nightstand QR table-tent card, and 30% RevShare revenue calculator.',
+    },
+    {
+      href: '/v/gift/',
+      icon: '🎁',
+      badgeRu: 'High-Ticket · 990–1 990 ₽ / €19–€29',
+      badgeEn: 'High-Ticket · €19–€29 Gift',
+      titleRu: 'Именной подарочный квест',
+      titleEn: 'Personalized Gift Quest Builder',
+      descRu:
+        'Конструктор подарка с именами и 2 личными воспоминаниями, кодирование в ссылку #gift=... и анимированный конверт получателя.',
+      descEn:
+        'Custom gift builder with names, 2 personal memories, shareable #gift=... link, and animated wax-seal unwrap mode.',
+    },
+    {
+      href: '/v/tg-app/',
+      icon: '📱',
+      badgeRu: 'РФ без VPN · Telegram Stars',
+      badgeEn: 'Zero-VPN RU · Telegram Stars',
+      titleRu: 'Прототип Telegram Mini App',
+      titleEn: 'Telegram Mini App Prototype',
+      descRu:
+        'Нативный интерфейс TG (тёмная/светлая тема), инвайт в чат, оплата в Telegram Stars (150/350/690 ⭐) и фолбэк на Tribute.',
+      descEn:
+        'Authentic Telegram Mini App shell, chat room invite, Stars unlock sheet (150/350/690 ⭐), and Tribute card fallback.',
+    },
+    {
+      href: '/v/pseo/',
+      icon: '🔎',
+      badgeRu: 'Органический трафик · 6 языков',
+      badgeEn: 'Organic Traffic · 6 Languages',
+      titleRu: 'pSEO-хаб (1 000 страниц под Google/Яндекс)',
+      titleEn: 'pSEO Hub (1,000 Pages Architecture)',
+      descRu:
+        'Живой переключатель 4 SEO-страниц: SERP-превью, встроенный виджет карточек в статье, FAQPage Schema и карта hreflang.',
+      descEn:
+        'Live 4-topic SEO template switcher with SERP preview, embedded zero-bounce card widget, FAQPage Schema, and 6-language hreflang.',
+    },
+  ];
+
   return (
     <div className="v-page v-hub">
       <VariantTopBar geo={geo} theme="hub" current="hub" />
@@ -156,8 +219,8 @@ export default function VariantsHubPage() {
           </h1>
           <p className="hub-lead">
             {isRu
-              ? 'Все 9 страниц работают на реальной колоде (340 карт), переключаются между RU/EN и ₽/€ и подключены к живому детектору региона РФ под VPN.'
-              : 'All 9 prototypes share your 340-card deck, instant RU/EN and ₽/€ switching, and the live Geo/VPN detector.'}
+              ? 'Все 14 страниц работают на реальной колоде (340 карт), переключаются между RU/EN и ₽/€ и подключены к живому детектору региона РФ под VPN.'
+              : 'All 14 prototypes share your 340-card deck, instant RU/EN and ₽/€ switching, and the live Geo/VPN detector.'}
           </p>
         </section>
 
@@ -268,7 +331,7 @@ export default function VariantsHubPage() {
 
         {/* Section 2: 6 Interactive Mode Prototypes */}
         <div className="hub-section-head">
-          <h2>{isRu ? '6 интерактивных прототипов новых режимов' : '6 Interactive New Mode Prototypes'}</h2>
+          <h2>{isRu ? '6 игровых режимов' : '6 Interactive Game Modes'}</h2>
           <span>{isRu ? 'Рабочие фичи · Можно тыкать с телефона' : 'Playable Mobile Prototypes'}</span>
         </div>
 
@@ -280,6 +343,26 @@ export default function VariantsHubPage() {
               <h3>{isRu ? m.titleRu : m.titleEn}</h3>
               <p>{isRu ? m.descRu : m.descEn}</p>
               <Link href={m.href} className="hub-card-cta">
+                {isRu ? 'Открыть прототип →' : 'Launch prototype →'}
+              </Link>
+            </article>
+          ))}
+        </section>
+
+        {/* Section 3: 5 Viral, B2B & Growth Prototypes */}
+        <div className="hub-section-head">
+          <h2>{isRu ? '5 вирусных, B2B и growth-прототипов' : '5 Viral, B2B & Growth Prototypes'}</h2>
+          <span>{isRu ? 'Масштабирование · Aviasales-PR · B2B · pSEO' : 'Scale · Viral PR · B2B · pSEO'}</span>
+        </div>
+
+        <section className="hub-modes-grid">
+          {growthPrototypes.map((g) => (
+            <article key={g.href} className="hub-mode-card">
+              <div className="hub-mode-icon" aria-hidden="true">{g.icon}</div>
+              <span className="hub-mode-badge">{isRu ? g.badgeRu : g.badgeEn}</span>
+              <h3>{isRu ? g.titleRu : g.titleEn}</h3>
+              <p>{isRu ? g.descRu : g.descEn}</p>
+              <Link href={g.href} className="hub-card-cta">
                 {isRu ? 'Открыть прототип →' : 'Launch prototype →'}
               </Link>
             </article>

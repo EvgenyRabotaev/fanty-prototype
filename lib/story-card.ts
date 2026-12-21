@@ -10,7 +10,7 @@ export interface StoryCardOptions {
   metricValue: string;
   tags: string[];
   footerNote: string;
-  palette: 'valentine' | 'quiz-magnetic' | 'quiz-explorers' | 'quiz-cozy' | 'quiz-spark';
+  palette: 'valentine' | 'quiz-magnetic' | 'quiz-explorers' | 'quiz-cozy' | 'quiz-spark' | 'aviasales';
 }
 
 const PALETTES: Record<
@@ -48,6 +48,14 @@ const PALETTES: Record<
     accent: '#f59e0b',
     glow: 'rgba(245, 158, 11, 0.28)',
     pillBg: 'rgba(245, 158, 11, 0.18)',
+  },
+  aviasales: {
+    bg1: '#07142b',
+    bg2: '#0f2b5c',
+    bg3: '#180d29',
+    accent: '#ff7a18',
+    glow: 'rgba(12, 115, 254, 0.36)',
+    pillBg: 'rgba(255, 122, 24, 0.22)',
   },
   'quiz-spark': {
     bg1: '#1a0b14',
