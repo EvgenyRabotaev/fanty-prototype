@@ -1,5 +1,6 @@
 'use client';
 
+import './cookie-consent.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useVariantGeo } from '../lib/use-variant-geo';
@@ -128,7 +129,10 @@ export function CookieConsent() {
     setDraftAnalytics(loaded.analytics);
     setDraftMarketing(loaded.marketing);
     setDraftPreferences(loaded.preferences);
-    if (!loaded.decided) {
+    const isRoomJoin =
+      typeof window !== 'undefined' &&
+      (window.location.search.includes('room=') || window.location.hash.includes('join='));
+    if (!loaded.decided && !isRoomJoin) {
       setBannerOpen(true);
     }
 

@@ -10,7 +10,15 @@ export type AnalyticsEventType =
   | 'scroll_depth'
   | 'page_exit'
   | 'consent_updated'
-  | 'rage_click';
+  | 'rage_click'
+  | 'sample_card_flipped'
+  | 'survey_started'
+  | 'survey_completed'
+  | 'room_created'
+  | 'room_joined'
+  | 'match_screen_seen'
+  | 'paywall_opened'
+  | 'access_code_activated';
 
 export interface CookieConsentState {
   necessary: true;
