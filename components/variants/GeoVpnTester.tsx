@@ -127,7 +127,7 @@ export function VariantTopBar({
 }: {
   geo: VariantGeoState;
   theme: 'hub' | 'warm' | 'noir' | 'play';
-  current: 'hub' | 'warm' | 'noir' | 'play';
+  current: string;
 }) {
   const isRu = geo.lang === 'ru';
   return (

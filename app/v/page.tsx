@@ -14,54 +14,129 @@ export default function VariantsHubPage() {
   const variants = [
     {
       href: '/v/warm/',
-      tag: 'Variant 01 · Editorial & Store-Safe',
+      tag: 'Landing 01 · Editorial & Store-Safe',
       accentClass: 'is-warm',
       titleRu: 'Тёплый вечер / Warm Date Night',
       titleEn: 'Warm Date Night · Editorial',
       pitchRu:
-        'Мягкий, журнальный дизайн в тёплых тонах (айвори, бордо, терракота). Сразу в первом экране даёт полистать 3 реальные карточки без регистрации — снимает неловкость у пар, которые «не хотят сразу в 18+ опрос».',
+        'Мягкий журнальный дизайн (айвори, бордо, терракота). В первом экране даёт полистать 3 реальные карточки без регистрации — безопасен для Stripe/Google Play.',
       pitchEn:
-        'Editorial ivory, sand & burgundy aesthetic. Opens with an instant 3-card interactive sampler right in the hero — zero signup wall, ideal for Stripe/Paddle & Google Play positioning.',
-      bestForRu: 'Европа, Google Play / Stripe, пары в долгих отношениях, органика из поиска и Pinterest',
-      bestForEn: 'Europe, Google Play / Stripe approval, long-term couples, organic search & Pinterest',
-      fixesRu: 'Решает холодный старт («непонятно, зачем проходить длинный опрос»): пара за 3 секунды чувствует тон игры.',
+        'Editorial ivory, sand & burgundy aesthetic. Instant 3-card interactive sampler in the hero — ideal for Stripe/Paddle & Google Play positioning.',
+      bestForRu: 'Европа, Google Play, пары в долгих отношениях, органика',
+      bestForEn: 'Europe, Google Play / Stripe, long-term couples, SEO & Pinterest',
+      fixesRu: 'Снимает холодный старт: пара за 3 секунды чувствует тон игры.',
       fixesEn: 'Fixes cold-start friction by letting couples taste the tone in 3 seconds.',
       ctaRu: 'Открыть «Тёплый вечер» →',
       ctaEn: 'Open Warm Date Night →',
     },
     {
       href: '/v/noir/',
-      tag: 'Variant 02 · Atmospheric 18+',
+      tag: 'Landing 02 · Atmospheric 18+',
       accentClass: 'is-noir',
       titleRu: 'Ночная искра / Noir 18+',
       titleEn: 'Noir 18+ · Secret Desires',
       pitchRu:
-        'Тёмный бархатный обсидиан, приглушённый кармин и золото. Главный крючок: «Никто не увидит твои „нет“». Прямо на лендинге — мини-тизер тайного опроса (Хочу / Может / Нет) и интерактивный проводник по 4 уровням откровенности.',
+        'Тёмный обсидиан, кармин и золото. Главный крючок: «Никто не увидит твои „нет“». Мини-тизер тайного опроса и проводник по 4 уровням откровенности.',
       pitchEn:
-        'Dark obsidian, velvet crimson & champagne gold. Leads with the secret-desires promise ("Nobody sees your no’s"), a playable 3-card mini survey teaser, and a 4-level heat explorer.',
-      bestForRu: 'Вечерний трафик (пятница/суббота), РФ/СНГ, Telegram-каналы, высокая конверсия в платные паки',
-      bestForEn: 'Friday/Saturday night traffic, Telegram & social ads, highest paid-pack conversion',
-      fixesRu: 'Сразу показывает главную магию YesYes — безопасный мэтч желаний без неловких отказов.',
+        'Dark obsidian, velvet crimson & gold. Leads with the secret-desires promise, a playable 3-card mini survey, and a 4-level heat explorer.',
+      bestForRu: 'Вечерний трафик (пт/сб), РФ/СНГ, Telegram, высокая конверсия в оплату',
+      bestForEn: 'Friday/Saturday night traffic, Telegram & social ads, high conversion',
+      fixesRu: 'Сразу показывает магию YesYes — безопасный мэтч желаний.',
       fixesEn: 'Instantly demonstrates YesYes’s signature secret-match mechanic.',
       ctaRu: 'Открыть «Ночную искру» →',
       ctaEn: 'Open Noir 18+ →',
     },
     {
       href: '/v/play/',
-      tag: 'Variant 03 · Play-First Mobile App',
+      tag: 'Landing 03 · Play-First Mobile App',
       accentClass: 'is-play',
       titleRu: 'Старт за 10 секунд / Instant Play',
       titleEn: 'Instant Play-First · 10-Sec Start',
       pitchRu:
-        'Никакого длинного лендинга: открываешь с телефона, выбираешь настроение вечера (Романтика / Флирт / Погорячее / Разговор), вписываешь имена и сразу тянешь реальные карточки. И в один тап — переход в комнату на 2 телефона.',
+        'Никакого длинного лендинга: открыл с телефона, выбрал настроение вечера и сразу тянешь реальные карточки. В один тап — переход в комнату на 2 телефона.',
       pitchEn:
-        'Zero marketing fluff: TikTok/mobile-first UI that drops you straight into picking tonight’s vibe and drawing real cards from deck.json, with 1-tap launch to a 2-phone room.',
-      bestForRu: 'TikTok / Reels / Shorts трафик, молодая аудитория 20–30 лет, быстрый тест на свидании',
-      bestForEn: 'TikTok / Reels / Shorts traffic, mobile-first couples, instant date-night tryout',
-      fixesRu: 'Убирает 100% трения на первом экране — вовлечение за 10 секунд, пока пара сидит на диване.',
-      fixesEn: 'Eliminates landing-page drop-off — playable in 10 seconds on the couch.',
+        'Zero marketing fluff: mobile-first UI that drops you straight into picking tonight’s vibe and drawing real cards, with 1-tap 2-phone room launch.',
+      bestForRu: 'TikTok / Reels / Shorts, молодая аудитория, быстрый тест на свидании',
+      bestForEn: 'TikTok / Reels / Shorts, mobile-first couples, instant couch tryout',
+      fixesRu: 'Убирает 100% трения на первом экране — вовлечение за 10 секунд.',
+      fixesEn: 'Eliminates landing-page drop-off — playable in 10 seconds.',
       ctaRu: 'Открыть «Старт за 10 секунд» →',
       ctaEn: 'Open Instant Play-First →',
+    },
+  ];
+
+  const modes = [
+    {
+      href: '/v/dice/',
+      icon: '🎲',
+      badgeRu: 'Режим 01 · 3D-кубики',
+      badgeEn: 'Mode 01 · 3D Dice',
+      titleRu: 'Кубики страсти',
+      titleEn: 'Passion Dice',
+      descRu:
+        '3 анимированных 3D-кубика (Действие · Зона · Время), 4 уровня откровенности, закрепление граней, переброс одного кубика и встроенный таймер.',
+      descEn:
+        '3 animated 3D CSS dice (Action · Focus · Mood), 4 heat levels, die-lock & single re-roll, and a live countdown timer.',
+    },
+    {
+      href: '/v/roulette/',
+      icon: '🎡',
+      badgeRu: 'Режим 02 · Рулетка + Секрет',
+      badgeEn: 'Mode 02 · Wheel + Secret',
+      titleRu: 'Колесо желаний',
+      titleEn: 'Desire Roulette',
+      descRu:
+        'Интерактивное SVG-колесо на 8 реальных карточек из колоды + возможность тайно подмешать своё желание, замаскированное под обычный сектор.',
+      descEn:
+        'Smooth 8-slice SVG spinning wheel pulling real cards from deck.json, plus anonymous Secret Cards masked as normal slices.',
+    },
+    {
+      href: '/v/valentine/',
+      icon: '💘',
+      badgeRu: 'Режим 03 · 14 февраля + Paywall',
+      badgeEn: 'Mode 03 · Valentine’s + Paywall',
+      titleRu: 'Вечер 14 февраля · Квест',
+      titleEn: 'Valentine’s 90-Min Quest',
+      descRu:
+        '3-актный сценарий вечера, интерактивный прототип пейволла на экране совпадений (₽ / € по Geo/VPN) и генератор «Открытки вечера» PNG 1080×1920 для Stories.',
+      descEn:
+        'Guided 3-act date night, live Geo/VPN Match-Screen Paywall prototype (₽ / €), and a real 1080×1920 Stories Vibe Card PNG generator.',
+    },
+    {
+      href: '/v/ldr/',
+      icon: '🌍',
+      badgeRu: 'Режим 04 · На расстоянии',
+      badgeEn: 'Mode 04 · Long-Distance',
+      titleRu: 'Пары на расстоянии',
+      titleEn: 'Long-Distance Mode',
+      descRu:
+        '18 двуязычных карточек для видеозвонков, голосовых и переписки across 3 уровня, встроенный таймер и 1-тап приглашение в комнату на 2 телефона.',
+      descEn:
+        '18 bilingual cards for video calls, voice notes, and text flirting across 3 heat levels, with timer & 1-tap 2-phone room invite.',
+    },
+    {
+      href: '/v/lovense/',
+      icon: '💜',
+      badgeRu: 'Режим 05 · Smart Toy + Affiliate',
+      badgeEn: 'Mode 05 · Smart Toy Lab',
+      titleRu: 'Lovense Sync · Песочница',
+      titleEn: 'Lovense Sync Sandbox',
+      descRu:
+        'Прототип управления смарт-игрушками: Lovense Remote QR, Web Bluetooth, живой Симулятор с волной, 4 паттерна, Card Sync с колодой, кнопка STOP и affiliate-модель.',
+      descEn:
+        'Interactive Lovense / Buttplug.io sandbox: Remote QR, Web Bluetooth, live Simulator waveform, 4 pulse patterns, Card Sync, STOP kill switch & affiliate preview.',
+    },
+    {
+      href: '/v/quiz/',
+      icon: '✨',
+      badgeRu: 'Режим 06 · Виральный квиз',
+      badgeEn: 'Mode 06 · Viral Lead Magnet',
+      titleRu: 'Тест совместимости за 60 сек',
+      titleEn: '60-Sec Couple Quiz',
+      descRu:
+        'Виральный квиз для TikTok и Telegram: 6 вопросов → архетип пары, индекс химии, скачиваемая Stories-карточка PNG и переход в игру в 1 клик.',
+      descEn:
+        'TikTok/Telegram lead-magnet quiz: 6 fast questions → couple archetype, chemistry score, downloadable Stories PNG card & 1-tap CTA into YesYes.',
     },
   ];
 
@@ -72,17 +147,17 @@ export default function VariantsHubPage() {
       <main className="v-container">
         <section className="hub-hero">
           <div className="v-eyebrow">
-            {isRu ? 'Лаборатория концепций · YesYes' : 'Concept Lab · YesYes'}
+            {isRu ? 'Продуктовая лаборатория · YesYes' : 'Product Lab · YesYes'}
           </div>
           <h1>
             {isRu
-              ? '3 варианта сайта + живой детектор РФ под VPN'
-              : '3 interactive site variants + live Geo/VPN detector'}
+              ? '3 варианта сайта + 6 рабочих прототипов режимов'
+              : '3 site landings + 6 interactive mode prototypes'}
           </h1>
           <p className="hub-lead">
             {isRu
-              ? 'Каждый вариант использует реальные карточки из твоей колоды (340 карт), работает на двух языках (RU/EN) и автоматически адаптирует язык и платёжные методы под регион пользователя — даже если человек из России сидит через европейский VPN.'
-              : 'Each variant uses your real 340-card deck, works in RU/EN, and adapts language & payment rails automatically — including Russian visitors browsing behind an EU VPN.'}
+              ? 'Все 9 страниц работают на реальной колоде (340 карт), переключаются между RU/EN и ₽/€ и подключены к живому детектору региона РФ под VPN.'
+              : 'All 9 prototypes share your 340-card deck, instant RU/EN and ₽/€ switching, and the live Geo/VPN detector.'}
           </p>
         </section>
 
@@ -99,9 +174,7 @@ export default function VariantsHubPage() {
                   ? 'Прямое определение'
                   : 'Direct detection'}
               </span>
-              <h2>
-                {isRu ? 'Что детектор видит прямо сейчас' : 'Live detector readout'}
-              </h2>
+              <h2>{isRu ? 'Что детектор видит прямо сейчас' : 'Live detector readout'}</h2>
             </div>
             <div className="hub-geo-presets">
               {(
@@ -159,17 +232,15 @@ export default function VariantsHubPage() {
             </div>
           </div>
 
-          <p className="hub-geo-note">
-            <strong>{isRu ? 'Логика:' : 'Why:'}</strong>{' '}
-            {isRu ? decision.reasonRu : decision.reasonEn}
-            {' — '}
-            {isRu
-              ? 'Пользователю мы никогда не пишем «мы видим твой VPN»: просто тихо подставляем нужный язык и удобный способ оплаты с ручным переключателем.'
-              : 'End users never see a creepy VPN warning — we simply default to the right language and payment rails with a manual toggle.'}
-          </p>
+          <p className="hub-geo-note">{isRu ? decision.reasonRu : decision.reasonEn}</p>
         </section>
 
-        {/* 3 Variants Grid */}
+        {/* Section 1: 3 Landing Variants */}
+        <div className="hub-section-head">
+          <h2>{isRu ? '3 варианта главного сайта (Лендинги)' : '3 Main Site Variants (Landings)'}</h2>
+          <span>{isRu ? 'A/B тест позиционирования' : 'Positioning A/B Test'}</span>
+        </div>
+
         <section className="hub-grid">
           {variants.map((v) => (
             <article key={v.href} className={`hub-card ${v.accentClass}`}>
@@ -190,6 +261,26 @@ export default function VariantsHubPage() {
 
               <Link href={v.href} className="hub-card-cta">
                 {isRu ? v.ctaRu : v.ctaEn}
+              </Link>
+            </article>
+          ))}
+        </section>
+
+        {/* Section 2: 6 Interactive Mode Prototypes */}
+        <div className="hub-section-head">
+          <h2>{isRu ? '6 интерактивных прототипов новых режимов' : '6 Interactive New Mode Prototypes'}</h2>
+          <span>{isRu ? 'Рабочие фичи · Можно тыкать с телефона' : 'Playable Mobile Prototypes'}</span>
+        </div>
+
+        <section className="hub-modes-grid">
+          {modes.map((m) => (
+            <article key={m.href} className="hub-mode-card">
+              <div className="hub-mode-icon" aria-hidden="true">{m.icon}</div>
+              <span className="hub-mode-badge">{isRu ? m.badgeRu : m.badgeEn}</span>
+              <h3>{isRu ? m.titleRu : m.titleEn}</h3>
+              <p>{isRu ? m.descRu : m.descEn}</p>
+              <Link href={m.href} className="hub-card-cta">
+                {isRu ? 'Открыть прототип →' : 'Launch prototype →'}
               </Link>
             </article>
           ))}

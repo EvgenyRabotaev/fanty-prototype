@@ -1,4 +1,5 @@
 import './variants.css';
+import './modes.css';
 import type { Metadata, Viewport } from 'next';
 import { SITE, BASE } from '../../lib/seo';
 
