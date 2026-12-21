@@ -298,6 +298,45 @@ export default function VariantsHubPage() {
           <p className="hub-geo-note">{isRu ? decision.reasonRu : decision.reasonEn}</p>
         </section>
 
+        {/* International Languages & 20 pSEO Guides Bar */}
+        <section
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '10px',
+            padding: '14px 18px',
+            marginBottom: '22px',
+            borderRadius: '16px',
+            background: 'rgba(255, 255, 255, 0.04)',
+            border: '1px solid rgba(246, 214, 198, 0.16)',
+          }}
+        >
+          <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>
+            {isRu
+              ? '🌍 6 языков + 20 SEO-гайдов (статика + hreflang):'
+              : '🌍 6 Languages + 20 Live pSEO Guides (static + hreflang):'}
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <Link href="/de/" className="hub-card-cta" style={{ padding: '6px 12px', fontSize: '0.82rem' }}>
+              🇩🇪 /de/
+            </Link>
+            <Link href="/es/" className="hub-card-cta" style={{ padding: '6px 12px', fontSize: '0.82rem' }}>
+              🇪🇸 /es/
+            </Link>
+            <Link href="/fr/" className="hub-card-cta" style={{ padding: '6px 12px', fontSize: '0.82rem' }}>
+              🇫🇷 /fr/
+            </Link>
+            <Link href="/pl/" className="hub-card-cta" style={{ padding: '6px 12px', fontSize: '0.82rem' }}>
+              🇵🇱 /pl/
+            </Link>
+            <Link href="/guides/" className="hub-card-cta" style={{ padding: '6px 12px', fontSize: '0.82rem' }}>
+              📚 {isRu ? '20 гайдов (/guides/)' : '20 Guides (/guides/)'}
+            </Link>
+          </div>
+        </section>
+
         {/* Section 1: 3 Landing Variants */}
         <div className="hub-section-head">
           <h2>{isRu ? '3 варианта главного сайта (Лендинги)' : '3 Main Site Variants (Landings)'}</h2>

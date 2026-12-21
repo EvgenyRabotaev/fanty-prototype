@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /guides/
+Disallow: /v/admin/
+
+Sitemap: https://yesyesgame.app/sitemap.xml
