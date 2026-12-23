@@ -132,7 +132,7 @@ body.scrolled .top{background:rgba(13,6,16,.72);backdrop-filter:blur(18px);-webk
 .level,.mode{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:22px;backdrop-filter:blur(6px);position:relative}
 .level .ico{font-size:30px}.level p{color:var(--muted)}
 .levels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:24px}
-#v-levels,#v-gallery,#v-survey,#v-end{padding-top:30px}
+#v-levels,#v-survey,#v-end{padding-top:30px}
 @media(min-width:760px){main,.foot{padding-left:32px;padding-right:32px}.top-in{padding:16px 32px}}
 @media(min-width:980px){.hero{grid-template-columns:1.1fr .9fr;gap:40px}.hsteps{grid-template-columns:repeat(3,1fr)}.hsteps li{flex-direction:column}.hero-visual{height:600px}.phone{width:210px}.hero-card{width:228px}.match{top:246px}}
 @media(max-width:620px){.navlink{display:none}.hero{min-height:0;padding-top:16px}.hero-visual{height:530px;max-width:360px}.phone{width:158px;padding:13px}.ph-q{font-size:13px}.hero-card{width:190px}.match{top:236px}.games-row{grid-template-columns:1fr 1fr;gap:8px}.game-chip{padding:10px;gap:8px}.game-chip .gi{width:36px;height:36px;font-size:20px}.game-chip b{font-size:13px}.block{padding-top:80px}.games{padding:18px}.hl{min-height:0}.btn.big{padding:15px 26px;font-size:17px}.logo span{font-size:16px}}
@@ -366,4 +366,22 @@ body.inroom main{padding-bottom:64px}
 }
 @media(min-width:641px){
   body:has(#v-home.view.active) .yy-cookie-reopen{left:auto;right:16px}
+}
+
+/* home examples: level tabs + 3 curated cards per level */
+.extabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.extab{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:var(--glass);color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+.extab:hover{border-color:color-mix(in srgb,var(--acc) 60%,transparent);transform:translateY(-1px)}
+.extab.on{background:color-mix(in srgb,var(--acc) 22%,rgba(20,10,16,.6));border-color:var(--acc);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent),0 10px 30px -12px color-mix(in srgb,var(--acc) 70%,transparent)}
+.extab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#examples.deck-row{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
+#examples .pcard.ex{min-height:260px}
+.ex-cta{display:flex;justify-content:center;margin-top:34px}
+@media(max-width:760px){
+.extabs{gap:8px;margin-top:20px}
+.extab{flex:1 1 calc(50% - 8px);justify-content:center;padding:10px 12px;font-size:14px}
+#examples.deck-row{display:grid;grid-template-columns:1fr;gap:14px;overflow:visible;margin:20px 0 0;padding:0}
+#examples::before,#examples::after{content:none}
+#examples .pcard.ex{flex:none;margin-right:0;min-height:0;transform:none!important;filter:none!important}
+#examples + .dots{display:none}
 }
