@@ -8,7 +8,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     category: 'Paarspiele',
     readMinutes: 5,
     title: 'Spiele für Paare zuhause: 12 stilvolle Ideen für mehr Nähe ohne Kitsch',
-    metaTitle: 'Spiele für Paare zuhause — Romantisch & 18+ ohne Peinlichkeit | YesYes',
+    metaTitle: 'Spiele für Paare zuhause - Romantisch & 18+ ohne Peinlichkeit | YesYes',
     description:
       'Schluss mit Routine auf dem Sofa: 12 stilvolle Spiele für Paare zuhause, Tipps gegen Starthemmung und ein spielbares 5-Karten-Mini-Deck.',
     intro:
@@ -16,7 +16,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     sections: [
       {
         heading: '1. Atmosphäre in 5 Minuten: Warum Licht alles verändert',
-        body: 'Bevor ihr die erste Karte zieht, lohnt sich ein Mini-Reset im Wohnzimmer — ganz ohne großen Aufwand.',
+        body: 'Bevor ihr die erste Karte zieht, lohnt sich ein Mini-Reset im Wohnzimmer - ganz ohne großen Aufwand.',
         bullets: [
           'Deckenlicht aus, zwei warme Lampen oder Kerzen an.',
           'Benachrichtigungen stummschalten und eine ruhige 60-Minuten-Playlist starten.',
@@ -37,7 +37,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
         body: 'Nach einer langen Arbeitswoche bringt der Wechsel vom Reden zum Spüren sofort Ruhe und Nähe.',
         bullets: [
           'Blind-Tasting mit vier kleinen Häppchen und verbundenen Augen.',
-          '5-Minuten-Nackenmassage in völliger Stille — danach wird gewechselt.',
+          '5-Minuten-Nackenmassage in völliger Stille - danach wird gewechselt.',
           'Ein langsamer Wohnzimmer-Tanz zu eurem liebsten Urlaubssong.',
         ],
       },
@@ -57,11 +57,11 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { id: 'de-g1-1', levelLabel: 'Sanft', prompt: 'Schaut euch 60 Sekunden lang schweigend in die Augen und haltet beide Hände.', hint: 'Warmes Licht verstärkt den Moment.' },
       { id: 'de-g1-2', levelLabel: 'Sanft', prompt: 'Nenne drei kleine Momente dieser Woche, in denen dein Partner besonders anziehend war.', hint: 'Konkrete Details wirken am stärksten.' },
       { id: 'de-g1-3', levelLabel: 'Warm', prompt: 'Verbinde deinem Partner für zwei Minuten die Augen und streiche sanft über Gesicht und Hals.', hint: 'Halbe Geschwindigkeit, doppelte Wirkung.' },
-      { id: 'de-g1-4', levelLabel: 'Heiß', prompt: 'Eine Minute lang tiefe, langsame Küsse — wer zuerst abbricht, erfüllt einen Wunsch.', hint: 'Nehmt euch alle Zeit der Welt.' },
+      { id: 'de-g1-4', levelLabel: 'Heiß', prompt: 'Eine Minute lang tiefe, langsame Küsse - wer zuerst abbricht, erfüllt einen Wunsch.', hint: 'Nehmt euch alle Zeit der Welt.' },
       { id: 'de-g1-5', levelLabel: 'Mutig', prompt: 'Fünf Minuten Regie: Einer lehnt sich entspannt zurück, der andere bestimmt jede Berührung.', hint: 'Danach tauscht ihr die Rollen.' },
     ],
     faqs: [
-      { question: 'Wie schlage ich ein Paarspiel vor, ohne dass es komisch wirkt?', answer: 'Startet mit einem spielerischen Check wie YesYes: „Lass uns kurz schauen, welche Ideen bei uns beiden ein Ja bekommen“ — völlig locker und ohne Druck.' },
+      { question: 'Wie schlage ich ein Paarspiel vor, ohne dass es komisch wirkt?', answer: 'Startet mit einem spielerischen Check wie YesYes: „Lass uns kurz schauen, welche Ideen bei uns beiden ein Ja bekommen“ - völlig locker und ohne Druck.' },
       { question: 'Brauchen wir für YesYes eine App?', answer: 'Nein, YesYes läuft sofort im mobilen Browser auf beiden Handys per Link oder QR-Code.' },
       { question: 'Eignen sich die Karten auch für Langzeitpaare?', answer: 'Gerade Paare, die schon viele Jahre zusammen sind, entdecken durch geheime Matches oft ganz neue gemeinsame Wünsche.' },
       { question: 'Werden unsere privaten Antworten gespeichert?', answer: 'Nein, eure persönlichen Karten-Antworten werden nicht als Profil gespeichert und nur für eure gemeinsame Runde genutzt.' },
@@ -79,7 +79,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     category: 'Date Night',
     readMinutes: 5,
     title: 'Date-Night-Ideen für Paare: Romantische Abende für Zuhause & unterwegs',
-    metaTitle: 'Date-Night-Ideen für Paare — Romantisch & Kreativ | YesYes',
+    metaTitle: 'Date-Night-Ideen für Paare - Romantisch & Kreativ | YesYes',
     description:
       'Frische Date-Night-Ideen für Paare: vom Boutique-Hotel-Feeling im Wohnzimmer bis zum geheimen Wünsche-Deck mit 5 spielbaren Karten.',
     intro:
@@ -89,7 +89,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
         heading: '1. Boutique-Hotel-Feeling in den eigenen vier Wänden',
         body: 'Kleine Details schaffen sofort Urlaubs-Atmosphäre.',
         bullets: [
-          'Zieht euch schick an — als würdet ihr tatsächlich ausgehen.',
+          'Zieht euch schick an - als würdet ihr tatsächlich ausgehen.',
           'Bereitet ein unkompliziertes Tapas-Brett oder bestellt euer Lieblingsessen vor.',
           'Legt ein kleines Menü oder eine geheime Karte für den zweiten Teil des Abends bereit.',
         ],
@@ -132,10 +132,10 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { id: 'de-g2-5', levelLabel: 'Heiß', prompt: 'Zeitlupe: Alles in den nächsten zehn Minuten geschieht bewusst halb so schnell.', hint: 'Ruhe macht jeden Moment intensiver.' },
     ],
     faqs: [
-      { question: 'Wie oft sollten Paare eine Date-Night einplanen?', answer: 'Einmal pro Woche oder alle zwei Wochen für 60–90 ungestörte Minuten wirkt Wunder für Nähe und Leichtigkeit.' },
+      { question: 'Wie oft sollten Paare eine Date-Night einplanen?', answer: 'Einmal pro Woche oder alle zwei Wochen für 60-90 ungestörte Minuten wirkt Wunder für Nähe und Leichtigkeit.' },
       { question: 'Was tun, wenn wir nach der Arbeit eigentlich müde sind?', answer: 'Haltet die Date-Night bewusst sanft: Essen bestellen, warmes Licht, 5 Minuten Massage und 4 leichte Karten aus Stufe 1.' },
-      { question: 'Kann man YesYes auch unterwegs oder im Hotel spielen?', answer: 'Ja, das Spiel läuft auf jedem Handy im Browser — ideal für Wochenendtrips und Urlaube.' },
-      { question: 'Ist YesYes kostenlos?', answer: 'Ja — das komplette Spiel mit allen Stufen und Decks ist kostenlos, ohne Abo und ohne Zahlung.' },
+      { question: 'Kann man YesYes auch unterwegs oder im Hotel spielen?', answer: 'Ja, das Spiel läuft auf jedem Handy im Browser - ideal für Wochenendtrips und Urlaube.' },
+      { question: 'Ist YesYes kostenlos?', answer: 'Ja - das komplette Spiel mit allen Stufen und Decks ist kostenlos, ohne Abo und ohne Zahlung.' },
     ],
     relatedSlugs: [
       'spiele-fuer-paare-zuhause',
@@ -152,7 +152,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     category: 'Juegos de pareja',
     readMinutes: 5,
     title: 'Juegos para parejas en casa: 12 ideas elegantes para salir de la rutina',
-    metaTitle: 'Juegos para parejas en casa — Románticos y 18+ | YesYes',
+    metaTitle: 'Juegos para parejas en casa - Románticos y 18+ | YesYes',
     description:
       'Deja el móvil y las series en piloto automático: 12 juegos para parejas en casa, cómo romper el hielo sin incomodidad y una mini-baraja de 5 cartas.',
     intro:
@@ -223,7 +223,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     category: 'Cita romántica',
     readMinutes: 5,
     title: 'Ideas para una cita romántica en casa que se sienta como una escapada',
-    metaTitle: 'Ideas para una cita romántica en casa — Plan paso a paso | YesYes',
+    metaTitle: 'Ideas para una cita romántica en casa - Plan paso a paso | YesYes',
     description:
       'Convierte una noche cualquiera en una cita inolvidable en casa: 4 actos sencillos, preguntas cálidas y una mini-baraja interactiva de 5 cartas.',
     intro:
@@ -296,11 +296,11 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     category: 'Jeux de couple',
     readMinutes: 5,
     title: 'Jeux de couple à la maison : 12 idées élégantes pour raviver la complicité',
-    metaTitle: 'Jeux de couple à la maison — Romantiques & 18+ | YesYes',
+    metaTitle: 'Jeux de couple à la maison - Romantiques & 18+ | YesYes',
     description:
       'Sortez du réflexe série + téléphone : 12 idées de jeux de couple à la maison, zéro gêne grâce au match secret et un mini-deck jouable de 5 cartes.',
     intro:
-      'Passer une soirée à la maison ne devrait jamais rimer avec ennui. Avec un jeu de couple bien pensé — subtil, chaleureux et respectueux — votre salon devient le meilleur endroit pour redécouvrir la complicité.',
+      'Passer une soirée à la maison ne devrait jamais rimer avec ennui. Avec un jeu de couple bien pensé - subtil, chaleureux et respectueux - votre salon devient le meilleur endroit pour redécouvrir la complicité.',
     sections: [
       {
         heading: '1. La règle des 5 minutes pour changer d’atmosphère',
@@ -315,7 +315,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
         heading: '2. Le jeu des envies secrètes sur deux téléphones',
         body: 'Avec YesYes, chacun répond tranquillement de son côté : personne ne voit vos « non », seuls vos « oui » communs apparaissent.',
         bullets: [
-          'Aucune gêne, aucun malaise — uniquement des envies partagées.',
+          'Aucune gêne, aucun malaise - uniquement des envies partagées.',
           'Quatre intensités progressives : Tendre, Chaleureux, Intense et Audacieux.',
           'Zéro téléchargement : ouvrez le lien sur vos deux téléphones en 30 secondes.',
         ],
@@ -345,14 +345,14 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { id: 'fr-g1-1', levelLabel: 'Tendre', prompt: 'Regardez-vous dans les yeux pendant 60 secondes en silence, mains dans les mains.', hint: 'Une lumière tamisée décuple l’émotion.' },
       { id: 'fr-g1-2', levelLabel: 'Tendre', prompt: 'Cite trois petits moments de cette semaine où ton ou ta partenaire t’a charmé(e).', hint: 'Les détails précis touchent toujours plus.' },
       { id: 'fr-g1-3', levelLabel: 'Chaleureux', prompt: 'Bande les yeux de ton ou ta partenaire deux minutes et effleure doucement visage et cou.', hint: 'Prends tout ton temps.' },
-      { id: 'fr-g1-4', levelLabel: 'Intense', prompt: 'Une minute de baisers lents et profonds — le premier qui s’arrête exauce un souhait.', hint: 'Laissez le rythme ralentir.' },
+      { id: 'fr-g1-4', levelLabel: 'Intense', prompt: 'Une minute de baisers lents et profonds - le premier qui s’arrête exauce un souhait.', hint: 'Laissez le rythme ralentir.' },
       { id: 'fr-g1-5', levelLabel: 'Audacieux', prompt: 'Cinq minutes de lâcher-prise : l’un se détend, l’autre mène chaque geste.', hint: 'Inversez ensuite les rôles.' },
     ],
     faqs: [
       { question: 'Comment proposer un jeu de couple sans mettre l’autre mal à l’aise ?', answer: 'Proposez-le comme un petit test léger : « Voyons en deux minutes sur quelles cartes nous disons oui tous les deux ». Comme les « non » restent secrets, la pression disparaît.' },
       { question: 'Faut-il télécharger une application ?', answer: 'Non, YesYes fonctionne directement dans le navigateur de vos deux smartphones.' },
       { question: 'Est-ce adapté aux couples ensemble depuis longtemps ?', answer: 'Oui, c’est souvent un vrai déclic pour découvrir des envies communes jamais formulées.' },
-      { question: 'Nos réponses restent-elles confidentielles ?', answer: 'Oui, aucune réponse personnelle n’est publiée — seuls vos accords mutuels composent le deck.' },
+      { question: 'Nos réponses restent-elles confidentielles ?', answer: 'Oui, aucune réponse personnelle n’est publiée - seuls vos accords mutuels composent le deck.' },
     ],
     relatedSlugs: [
       'idees-soiree-romantique-en-couple',
@@ -423,7 +423,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { question: 'Combien de temps faut-il pour préparer cette soirée romantique ?', answer: 'Vingt minutes suffisent : lumière tamisée, dîner simple, musique et votre salle YesYes prête en un clic.' },
       { question: 'Est-ce adapté à la Saint-Valentin ou à un anniversaire ?', answer: 'Oui, ce scénario en 4 actes fonctionne merveilleusement bien pour un anniversaire, la Saint-Valentin ou un simple vendredi soir.' },
       { question: 'YesYes est-il gratuit ?', answer: 'Oui, le jeu complet avec tous les niveaux et decks est gratuit, sans abonnement ni paiement.' },
-      { question: 'Peut-on y jouer à l’hôtel ou en week-end ?', answer: 'Bien sûr — aucun matériel n’est nécessaire à part vos deux téléphones.' },
+      { question: 'Peut-on y jouer à l’hôtel ou en week-end ?', answer: 'Bien sûr - aucun matériel n’est nécessaire à part vos deux téléphones.' },
     ],
     relatedSlugs: [
       'jeux-de-couple-a-la-maison',
@@ -440,7 +440,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     category: 'Gry dla par',
     readMinutes: 5,
     title: 'Gry dla par w domu: 12 eleganckich pomysłów na wieczór bez nudy',
-    metaTitle: 'Gry dla par w domu — Romantyczne i 18+ bez skrępowania | YesYes',
+    metaTitle: 'Gry dla par w domu - Romantyczne i 18+ bez skrępowania | YesYes',
     description:
       'Koniec z kolejnym wieczorem przy serialu: 12 sprawdzonych gier dla par w domu, sekretna mechanika bez niezręczności i mini-talia 5 kart do przetestowania.',
     intro:
@@ -450,7 +450,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
         heading: '1. Zasada 5 minut: zmień klimat pokoju',
         body: 'Zanim zaczniecie grać, dajcie zmysłom wyraźny sygnał, że dzisiejszy wieczór jest wyjątkowy.',
         bullets: [
-          'Zgaście górne światło — zostawcie ciepłą lampkę lub kilka świec.',
+          'Zgaście górne światło - zostawcie ciepłą lampkę lub kilka świec.',
           'Włączcie tryb „Nie przeszkadzać” na telefonach i przygotujcie spokojną playlistę.',
           'Postawcie obok ulubiony napój albo coś słodkiego do dzielenia się na pół.',
         ],
@@ -461,7 +461,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
         bullets: [
           'Do wspólnej talii trafiają wyłącznie wzajemne „tak”.',
           'Cztery poziomy od Czułego i Ciepłego po Gorący i Śmiały dopasowują się do nastroju.',
-          'Zero rejestracji i pobierania aplikacji — gracie w przeglądarce w 30 sekund.',
+          'Zero rejestracji i pobierania aplikacji - gracie w przeglądarce w 30 sekund.',
         ],
       },
       {
@@ -489,14 +489,14 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { id: 'pl-g1-1', levelLabel: 'Czułe', prompt: 'Patrzcie sobie w oczy w ciszy przez 60 sekund, trzymając się za obie dłonie.', hint: 'Przygaszone światło robi niesamowity efekt.' },
       { id: 'pl-g1-2', levelLabel: 'Czułe', prompt: 'Wymień trzy drobne chwile z tego tygodnia, w których partner wydał Ci się wyjątkowo pociągający.', hint: 'Konkretne detale działają najmocniej.' },
       { id: 'pl-g1-3', levelLabel: 'Ciepłe', prompt: 'Zasłoń partnerowi oczy na dwie minuty i delikatnie dotykaj twarzy, szyi oraz nadgarstków.', hint: 'Zwolnij tempo o połowę.' },
-      { id: 'pl-g1-4', levelLabel: 'Gorące', prompt: 'Minuta powolnych, głębokich pocałunków — kto pierwszy przerwie, spełnia życzenie drugiego.', hint: 'Bez żadnego pośpiechu.' },
+      { id: 'pl-g1-4', levelLabel: 'Gorące', prompt: 'Minuta powolnych, głębokich pocałunków - kto pierwszy przerwie, spełnia życzenie drugiego.', hint: 'Bez żadnego pośpiechu.' },
       { id: 'pl-g1-5', levelLabel: 'Śmiałe', prompt: 'Pięć minut pełnego relaksu: jedna osoba zamyka oczy, druga przejmuje całą inicjatywę.', hint: 'Po pięciu minutach zamieńcie się rolami.' },
     ],
     faqs: [
       { question: 'Jak zaproponować grę dla par, żeby nie było niezręcznie?', answer: 'Zaproponuj to lekko: „Sprawdźmy w dwie minuty, na jakie karty oboje powiemy tak”. Ponieważ „nie” pozostają ukryte, nie ma żadnej presji.' },
-      { question: 'Czy trzeba instalować aplikację na telefon?', answer: 'Nie, YesYes działa bezpośrednio w przeglądarce na obu telefonach — wystarczy link albo kod QR.' },
+      { question: 'Czy trzeba instalować aplikację na telefon?', answer: 'Nie, YesYes działa bezpośrednio w przeglądarce na obu telefonach - wystarczy link albo kod QR.' },
       { question: 'Czy gra sprawdzi się w długim związku?', answer: 'Tak! Pary z wieloletnim stażem często odkrywają wspólne pragnienia, o które wcześniej nigdy nie zapytały wprost.' },
-      { question: 'Czy YesYes jest darmowy?', answer: 'Tak, cała gra ze wszystkimi poziomami i taliami jest bezpłatna — bez abonamentu i bez opłat.' },
+      { question: 'Czy YesYes jest darmowy?', answer: 'Tak, cała gra ze wszystkimi poziomami i taliami jest bezpłatna - bez abonamentu i bez opłat.' },
     ],
     relatedSlugs: [
       'pomysly-na-romantyczny-wieczor-we-dwoje',
@@ -560,13 +560,13 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { id: 'pl-g2-1', levelLabel: 'Czułe', prompt: 'Wznieście toast za jedną sprawę z tego tygodnia, którą zostawiacie za drzwiami do jutra.', hint: 'Dziś zero rozmów o pracy.' },
       { id: 'pl-g2-2', levelLabel: 'Czułe', prompt: 'Zatańczcie blisko siebie przez całą jedną wolną piosenkę w salonie.', hint: 'Boso i z zamkniętymi oczami.' },
       { id: 'pl-g2-3', levelLabel: 'Ciepłe', prompt: 'Wyszeptaj partnerowi do ucha, co najbardziej Cię w nim dziś pociąga.', hint: 'Mów powoli i cicho.' },
-      { id: 'pl-g2-4', levelLabel: 'Ciepłe', prompt: 'Trzy powolne pocałunki w trzy nieoczywiste miejsca — inne niż usta.', hint: 'Obojczyk, kark, nadgarstek.' },
+      { id: 'pl-g2-4', levelLabel: 'Ciepłe', prompt: 'Trzy powolne pocałunki w trzy nieoczywiste miejsca - inne niż usta.', hint: 'Obojczyk, kark, nadgarstek.' },
       { id: 'pl-g2-5', levelLabel: 'Gorące', prompt: 'Tryb slow motion: przez dziesięć minut każdy gest i pocałunek dwa razy wolniej.', hint: 'Zwolnienie potęguje każdą chwilę.' },
     ],
     faqs: [
       { question: 'Ile czasu zajmuje przygotowanie takiego wieczoru?', answer: 'Wystarczy 20 minut: nastrojowe światło, prosta kolacja, muzyka i pokój YesYes gotowy w przeglądarce.' },
-      { question: 'Czy ten plan sprawdzi się na rocznicę lub Walentynki?', answer: 'Znakomicie — scenariusz w 4 krokach pasuje zarówno na rocznicę i 14 lutego, jak i na zwykły piątek.' },
-      { question: 'Czy YesYes ma ukryty abonament?', answer: 'Nie, cała gra jest bezpłatna — bez abonamentu i bez żadnych opłat.' },
+      { question: 'Czy ten plan sprawdzi się na rocznicę lub Walentynki?', answer: 'Znakomicie - scenariusz w 4 krokach pasuje zarówno na rocznicę i 14 lutego, jak i na zwykły piątek.' },
+      { question: 'Czy YesYes ma ukryty abonament?', answer: 'Nie, cała gra jest bezpłatna - bez abonamentu i bez żadnych opłat.' },
       { question: 'Czy można zagrać w hotelu podczas weekendowego wyjazdu?', answer: 'Tak, wystarczą dwa telefony z dostępem do internetu.' },
     ],
     relatedSlugs: [

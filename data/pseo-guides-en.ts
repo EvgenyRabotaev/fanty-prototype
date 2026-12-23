@@ -7,11 +7,11 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     category: 'Date Night',
     readMinutes: 6,
     title: '21 Cozy & Romantic Couples Date Night Ideas at Home (No Netflix Rut)',
-    metaTitle: '21 Couples Date Night Ideas at Home — Romantic & Playful | YesYes',
+    metaTitle: '21 Couples Date Night Ideas at Home - Romantic & Playful | YesYes',
     description:
       'Break out of the scrolling-and-Netflix routine with 21 thoughtful, romantic, and playful at-home date night ideas plus an instant 5-card couples mini-game.',
     intro:
-      'Most couples do not run out of love — they run out of novelty on Tuesday and Friday evenings. When work ends late and phones stay in your hands, dinner turns into background TV. Here is how to turn your own living room into a memorable date night in under ten minutes.',
+      'Most couples do not run out of love - they run out of novelty on Tuesday and Friday evenings. When work ends late and phones stay in your hands, dinner turns into background TV. Here is how to turn your own living room into a memorable date night in under ten minutes.',
     sections: [
       {
         heading: '1. Reset the room before you start (the 5-minute hotel rule)',
@@ -35,7 +35,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
         heading: '3. Sensory & tactile rituals that slow down time',
         body: 'After a stressful week, talking about logistics keeps your nervous system in work mode. Switching from conversation to gentle touch changes the mood almost immediately.',
         bullets: [
-          'Ten-minute shoulder and scalp massage with warm oil — no talking allowed during the timer.',
+          'Ten-minute shoulder and scalp massage with warm oil - no talking allowed during the timer.',
           'One minute of quiet eye contact while holding both hands before you pour the second glass.',
           'Temperature play with a warm towel straight from the dryer followed by a cool glass of water.',
         ],
@@ -53,17 +53,17 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     miniDeckTitle: 'Try 5 At-Home Date Night Cards Right Now',
     miniDeckSub: 'Flip through 5 curated prompts from tonight’s theme and tap "Want" on the ones you would actually try.',
     miniDeck: [
-      { id: 'en-dn-1', levelLabel: 'Gentle', prompt: 'Spend 60 seconds in quiet eye contact holding both hands — phones face down.', hint: 'Warm light makes this surprisingly magnetic.' },
+      { id: 'en-dn-1', levelLabel: 'Gentle', prompt: 'Spend 60 seconds in quiet eye contact holding both hands - phones face down.', hint: 'Warm light makes this surprisingly magnetic.' },
       { id: 'en-dn-2', levelLabel: 'Gentle', prompt: 'Name three tiny moments from this week when your partner looked irresistible.', hint: 'Specific memories beat generic compliments.' },
       { id: 'en-dn-3', levelLabel: 'Warm', prompt: 'Blindfold your partner for two minutes and trace soft circles across their neck and collarbone.', hint: 'Slow down by half.' },
       { id: 'en-dn-4', levelLabel: 'Warm', prompt: 'Slow-dance to one full song in the kitchen or living room with zero talking.', hint: 'Barefoot, close, and unhurried.' },
-      { id: 'en-dn-5', levelLabel: 'Hot', prompt: 'Guide your partner’s hands to the exact spot where you want to be touched tonight.', hint: 'No explanation needed — just gentle leading.' },
+      { id: 'en-dn-5', levelLabel: 'Hot', prompt: 'Guide your partner’s hands to the exact spot where you want to be touched tonight.', hint: 'No explanation needed - just gentle leading.' },
     ],
     faqs: [
       { question: 'How do we make an at-home date night feel special without spending money?', answer: 'Change the sensory cues: switch off overhead lights, silence notifications, dress slightly nicer than loungewear, and pick one structured activity such as a tasting flight or a secret two-phone couples deck.' },
       { question: 'What if one partner is shy about trying couples games?', answer: 'Start with a consent-first game like YesYes where nobody ever sees your "no" answers. Only mutual "yes" prompts appear in your deck, which removes performance pressure.' },
       { question: 'How long should an at-home date night last?', answer: 'Even 45 to 90 focused minutes beats four hours of half-watching a show while scrolling. A clear beginning and phone-free window matter more than duration.' },
-      { question: 'Can we play YesYes on two phones at home without downloading an app?', answer: 'Yes. YesYes runs directly in your mobile browser with instant room links and QR pairing — no account or app store install required.' },
+      { question: 'Can we play YesYes on two phones at home without downloading an app?', answer: 'Yes. YesYes runs directly in your mobile browser with instant room links and QR pairing - no account or app store install required.' },
     ],
     relatedSlugs: [
       'truth-or-dare-questions-for-couples-tasteful',
@@ -132,9 +132,9 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     ],
     faqs: [
       { question: 'Does YesYes work when partners are in different countries or cities?', answer: 'Yes! Because YesYes connects two phones over a live room link, you can complete the secret survey and draw from your matched deck from anywhere in the world.' },
-      { question: 'What is the best time to play a long-distance couples game?', answer: 'Evenings when at least one partner has finished work and both have 25–40 uninterrupted minutes — even better with dimmed lights and headphones.' },
+      { question: 'What is the best time to play a long-distance couples game?', answer: 'Evenings when at least one partner has finished work and both have 25-40 uninterrupted minutes - even better with dimmed lights and headphones.' },
       { question: 'How do we keep long-distance intimacy tasteful and comfortable on camera?', answer: 'Focus on voice, storytelling, eye contact, and planning reunion moments. Use a secret match game so nobody is ever put on the spot.' },
-      { question: 'Do we need to install an app to play together?', answer: 'No installation needed — open the link on both phones and pair in seconds.' },
+      { question: 'Do we need to install an app to play together?', answer: 'No installation needed - open the link on both phones and pair in seconds.' },
     ],
     relatedSlugs: [
       'couples-date-night-ideas-at-home',
@@ -160,7 +160,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
         body: 'Start the night with a tiny moment of surprise that signals tonight is different from an ordinary Friday.',
         bullets: [
           'Greet your partner at the door with a chilled drink and a sealed card announcing Act 1.',
-          'Set a dress code you both enjoy — even at home, dressing up shifts your energy.',
+          'Set a dress code you both enjoy - even at home, dressing up shifts your energy.',
           'Put on a curated slow-burn playlist before anyone checks the time.',
         ],
       },
@@ -179,7 +179,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
         bullets: [
           'Only mutual "yes" cards enter tonight’s Valentine deck.',
           'Start with Gentle and Warm cards, then let the mood guide whether you unlock Hot or Bold.',
-          'Take turns drawing 6–8 cards with a slow pace — there is no rush.',
+          'Take turns drawing 6-8 cards with a slow pace - there is no rush.',
         ],
       },
       {
@@ -195,9 +195,9 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     miniDeckTitle: 'Valentine’s Evening 5-Card Sampler',
     miniDeckSub: 'Preview the warm, cinematic tone of the YesYes Valentine’s quest.',
     miniDeck: [
-      { id: 'en-val-1', levelLabel: 'Gentle', prompt: 'Share the exact moment you first realized we had something rare.', hint: 'Take your time — details matter.' },
+      { id: 'en-val-1', levelLabel: 'Gentle', prompt: 'Share the exact moment you first realized we had something rare.', hint: 'Take your time - details matter.' },
       { id: 'en-val-2', levelLabel: 'Gentle', prompt: 'Give your partner a 3-minute slow hand and forearm massage while keeping eye contact.', hint: 'Use warm lotion or oil.' },
-      { id: 'en-val-3', levelLabel: 'Warm', prompt: 'Three slow kisses in three unexpected places — none of them on the lips.', hint: 'Collarbone, wrist, nape of the neck.' },
+      { id: 'en-val-3', levelLabel: 'Warm', prompt: 'Three slow kisses in three unexpected places - none of them on the lips.', hint: 'Collarbone, wrist, nape of the neck.' },
       { id: 'en-val-4', levelLabel: 'Warm', prompt: 'Whisper one thing you secretly admire about your partner’s body or presence.', hint: 'Say it softly, right by their ear.' },
       { id: 'en-val-5', levelLabel: 'Hot', prompt: 'Slow-motion rule: for the next ten minutes, every kiss and touch happens at half speed.', hint: 'Slowing down turns tenderness into electricity.' },
     ],
@@ -205,7 +205,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
       { question: 'How far in advance do I need to prepare a Valentine’s Day quest at home?', answer: 'You can pull this off in 20 minutes: pick up favorite snacks or wine, set warm lighting, and open a two-phone YesYes room when you are ready for Act 3.' },
       { question: 'Is this good for both new couples and long-term partners?', answer: 'Yes. New couples can stay on Gentle and Warm levels to build chemistry safely, while long-term couples can explore Hot and Bold cards to break routine.' },
       { question: 'What if we are celebrating Valentine’s Day long-distance?', answer: 'Use the exact same 4-act structure over video call and switch Act 3 to our Long-Distance deck.' },
-      { question: 'Is YesYes safe and tasteful for a romantic gift?', answer: 'Yes — all cards are written to be warm, atmospheric, and sensual without crude or graphic language.' },
+      { question: 'Is YesYes safe and tasteful for a romantic gift?', answer: 'Yes - all cards are written to be warm, atmospheric, and sensual without crude or graphic language.' },
     ],
     relatedSlugs: [
       'couples-date-night-ideas-at-home',
@@ -220,14 +220,14 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     category: 'Couples Games',
     readMinutes: 6,
     title: 'Tasteful Truth or Dare Questions for Couples (Romantic, Playful & 18+)',
-    metaTitle: 'Tasteful Truth or Dare for Couples — Romantic & Sensual | YesYes',
+    metaTitle: 'Tasteful Truth or Dare for Couples - Romantic & Sensual | YesYes',
     description:
-      'Tired of cringe party dares? Explore 4 tiers of tasteful, romantic, and sensual Truth or Dare ideas for couples — plus an instant interactive card drawer.',
+      'Tired of cringe party dares? Explore 4 tiers of tasteful, romantic, and sensual Truth or Dare ideas for couples - plus an instant interactive card drawer.',
     intro:
       'Most "truth or dare for couples" lists online swing between childish party games and awkwardly crude dares. Real chemistry lives in the sweet spot in between: curiosity, tension, tenderness, and mutual consent.',
     sections: [
       {
-        heading: '1. Level 1 — Gentle Truths & Warmth',
+        heading: '1. Level 1 - Gentle Truths & Warmth',
         body: 'Great for opening the evening over a glass of wine without rushing.',
         bullets: [
           'Truth: What tiny gesture of mine immediately makes you feel wanted?',
@@ -236,7 +236,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
         ],
       },
       {
-        heading: '2. Level 2 — Flirtatious & Sensory',
+        heading: '2. Level 2 - Flirtatious & Sensory',
         body: 'Once both of you are relaxed, bring in voice, touch, and playful anticipation.',
         bullets: [
           'Truth: Where on your body do you love being touched that I rarely think of?',
@@ -245,11 +245,11 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
         ],
       },
       {
-        heading: '3. Level 3 — Deepening the Chemistry',
+        heading: '3. Level 3 - Deepening the Chemistry',
         body: 'Best played with dimmed lighting and phones set aside except for your card deck.',
         bullets: [
           'Truth: What atmosphere or scenario turns an ordinary night into an unforgettable one for you?',
-          'Dare: Spend 60 seconds kissing slowly — the first person to pull away grants one wish.',
+          'Dare: Spend 60 seconds kissing slowly - the first person to pull away grants one wish.',
           'Dare: Take complete gentle control for five minutes while your partner simply relaxes.',
         ],
       },
@@ -266,16 +266,16 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     miniDeckTitle: 'Draw 5 Tasteful Truth & Dare Cards',
     miniDeckSub: 'Test our consent-first couples prompts right inside this guide.',
     miniDeck: [
-      { id: 'en-td-1', levelLabel: 'Gentle · Truth', prompt: 'What small thing do I do without realizing it that you secretly love?', hint: 'Be specific — it will make their night.' },
+      { id: 'en-td-1', levelLabel: 'Gentle · Truth', prompt: 'What small thing do I do without realizing it that you secretly love?', hint: 'Be specific - it will make their night.' },
       { id: 'en-td-2', levelLabel: 'Warm · Dare', prompt: 'Blindfold your partner for 90 seconds and let them guess three gentle touches.', hint: 'Fingertips, lips, warm breath.' },
       { id: 'en-td-3', levelLabel: 'Warm · Truth', prompt: 'Which song instantly puts you in a romantic mood with me?', hint: 'Queue it right after answering.' },
       { id: 'en-td-4', levelLabel: 'Hot · Dare', prompt: 'Kiss your partner slowly for one full minute without using your hands.', hint: 'Restraint creates instant spark.' },
       { id: 'en-td-5', levelLabel: 'Bold · Dare', prompt: 'Switch roles for five minutes: one leads every movement, the other surrenders completely.', hint: 'Swap after five minutes.' },
     ],
     faqs: [
-      { question: 'How do we play Truth or Dare without making it awkward?', answer: 'Start on Gentle cards, keep the lighting warm, and agree upfront that skipping is always welcome — or use YesYes so only mutual "yes" cards appear.' },
+      { question: 'How do we play Truth or Dare without making it awkward?', answer: 'Start on Gentle cards, keep the lighting warm, and agree upfront that skipping is always welcome - or use YesYes so only mutual "yes" cards appear.' },
       { question: 'Are these questions suitable for married couples as well as new couples?', answer: 'Yes! Long-term couples often discover new preferences they simply never asked about in years.' },
-      { question: 'How many cards make a great game night?', answer: 'Between 8 and 15 cards is the sweet spot — enough to build a full evening arc without feeling repetitive.' },
+      { question: 'How many cards make a great game night?', answer: 'Between 8 and 15 cards is the sweet spot - enough to build a full evening arc without feeling repetitive.' },
       { question: 'Can we write our own secret cards?', answer: 'Yes, YesYes includes custom secret wish prompts alongside curated decks.' },
     ],
     relatedSlugs: [
@@ -308,7 +308,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
       },
       {
         heading: '2. The "Strangers at the Hotel Bar" Game',
-        body: 'A fresh setting makes playful light roleplay effortless — even if you have been together for ten years.',
+        body: 'A fresh setting makes playful light roleplay effortless - even if you have been together for ten years.',
         bullets: [
           'Walk into the hotel lounge five minutes apart and introduce yourselves with new first names.',
           'Spend 15 minutes flirting as if you just met on a solo trip.',
@@ -320,7 +320,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
         body: 'Use the plush robes, rainfall shower, and big bed as stages for an unhurried evening.',
         bullets: [
           'Take a warm shower together with zero rush, then wrap up in hotel robes.',
-          'Scan a two-phone YesYes room and draw 6–8 cards tailored to tonight’s mood.',
+          'Scan a two-phone YesYes room and draw 6-8 cards tailored to tonight’s mood.',
           'Keep one card sealed for tomorrow morning with coffee in bed.',
         ],
       },
@@ -337,7 +337,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     miniDeckTitle: 'Boutique Hotel Night 5-Card Deck',
     miniDeckSub: 'Curated for honeymoons, anniversaries, glamping domes, and weekend getaways.',
     miniDeck: [
-      { id: 'en-ht-1', levelLabel: 'Gentle', prompt: 'Toast to one thing you are leaving behind this weekend — no work talk until checkout.', hint: 'Clink glasses and lock it in.' },
+      { id: 'en-ht-1', levelLabel: 'Gentle', prompt: 'Toast to one thing you are leaving behind this weekend - no work talk until checkout.', hint: 'Clink glasses and lock it in.' },
       { id: 'en-ht-2', levelLabel: 'Warm', prompt: 'Hotel bar scene: flirt with each other for five minutes as if you just met tonight.', hint: 'Invent new first names for fun.' },
       { id: 'en-ht-3', levelLabel: 'Warm', prompt: 'Give your partner a slow 5-minute neck and back massage right after a warm shower.', hint: 'Use hotel lotion or warm oil.' },
       { id: 'en-ht-4', levelLabel: 'Hot', prompt: 'Choose one piece of clothing your partner can remove slowly while keeping eye contact.', hint: 'Unhurried pacing makes the scene.' },
@@ -345,7 +345,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     ],
     faqs: [
       { question: 'What should we pack for a romantic boutique hotel weekend?', answer: 'A portable playlist, massage oil or scented lotion, one outfit that makes you feel confident, and a no-app couples game like YesYes on your phone.' },
-      { question: 'Can we play YesYes in a hotel room?', answer: 'Yes — open YesYes in the browser on both phones, connect with a link or QR code, and play from bed or the balcony.' },
+      { question: 'Can we play YesYes in a hotel room?', answer: 'Yes - open YesYes in the browser on both phones, connect with a link or QR code, and play from bed or the balcony.' },
       { question: 'What if we are tired after traveling to the hotel?', answer: 'Keep night one gentle: warm shower, room service, two Level 1 cards, and save the spicier levels for night two.' },
       { question: 'Does YesYes work on hotel Wi-Fi without downloads?', answer: 'Yes, it opens instantly in Safari or Chrome on both phones.' },
     ],
@@ -364,9 +364,9 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     title: '24 Deep & Warm Conversation Starters to Reconnect With Your Partner',
     metaTitle: '24 Conversation Starters to Reconnect With Your Partner | YesYes',
     description:
-      'Move past daily logistics with 24 warm, emotionally safe conversation starters for couples — plus a 5-card interactive reconnection mini-deck.',
+      'Move past daily logistics with 24 warm, emotionally safe conversation starters for couples - plus a 5-card interactive reconnection mini-deck.',
     intro:
-      'When life gets busy, couples accidentally turn into co-managers of groceries, schedules, and bills. Reconnecting does not require a heavy three-hour "relationship talk" — sometimes five thoughtful questions over tea or a walk bring back the closeness you missed.',
+      'When life gets busy, couples accidentally turn into co-managers of groceries, schedules, and bills. Reconnecting does not require a heavy three-hour "relationship talk" - sometimes five thoughtful questions over tea or a walk bring back the closeness you missed.',
     sections: [
       {
         heading: '1. Warm Openers (Zero Pressure)',
@@ -388,7 +388,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
       },
       {
         heading: '3. Desire & Closeness Without Awkwardness',
-        body: 'Talking about affection and desire in calm daylight — or through a private game — makes intimacy far easier.',
+        body: 'Talking about affection and desire in calm daylight - or through a private game - makes intimacy far easier.',
         bullets: [
           'What kind of non-sexual touch do you wish we did more often during the week?',
           'What helps you shift from a busy brain into a romantic mood?',
@@ -412,13 +412,13 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
       { id: 'en-cn-2', levelLabel: 'Gentle', prompt: 'What kind of hug or touch helps you exhale after a hard day?', hint: 'Demonstrate it right after answering.' },
       { id: 'en-cn-3', levelLabel: 'Gentle', prompt: 'Describe a Sunday morning together that would feel 10 out of 10 to you.', hint: 'Include food, light, and pace.' },
       { id: 'en-cn-4', levelLabel: 'Warm', prompt: 'What is one romantic or playful thing we haven’t done in months that you miss?', hint: 'Schedule it this week.' },
-      { id: 'en-cn-5', levelLabel: 'Warm', prompt: 'Hold each other for 30 full seconds without speaking — let your breathing match.', hint: 'Thirty seconds is longer and warmer than you think.' },
+      { id: 'en-cn-5', levelLabel: 'Warm', prompt: 'Hold each other for 30 full seconds without speaking - let your breathing match.', hint: 'Thirty seconds is longer and warmer than you think.' },
     ],
     faqs: [
-      { question: 'How do we start deep conversations if it feels a bit awkward at first?', answer: 'Use a card prompt or go for an evening walk side by side — looking at a card or the street removes the feeling of an interrogation.' },
+      { question: 'How do we start deep conversations if it feels a bit awkward at first?', answer: 'Use a card prompt or go for an evening walk side by side - looking at a card or the street removes the feeling of an interrogation.' },
       { question: 'How many questions should we ask in one sitting?', answer: 'Three to five good questions are plenty. Stop while the conversation still feels warm and energizing.' },
       { question: 'What if we feel emotionally distant lately?', answer: 'Start with appreciation and light touch before diving into heavy topics. Small consistent moments of warmth rebuild safety quickly.' },
-      { question: 'Can YesYes help couples reconnect gently?', answer: 'Yes — Level 1 (Gentle) is specifically crafted for tenderness, compliments, eye contact, and emotional closeness.' },
+      { question: 'Can YesYes help couples reconnect gently?', answer: 'Yes - Level 1 (Gentle) is specifically crafted for tenderness, compliments, eye contact, and emotional closeness.' },
     ],
     relatedSlugs: [
       'couples-date-night-ideas-at-home',

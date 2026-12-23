@@ -230,8 +230,8 @@ export function evaluateGeoDecision(signals: GeoSignals, presetId: PresetId = 'l
       likelyRealRegion: 'RU',
       vpnSuspected: false,
       confidence: 'high',
-      reasonRu: `IP из России (${signals.ipCity || 'RU'}), часовой пояс ${tz} — прямой заход из РФ.`,
-      reasonEn: `Russian IP (${signals.ipCity || 'RU'}) and timezone ${tz} — direct RU visitor.`,
+      reasonRu: `IP из России (${signals.ipCity || 'RU'}), часовой пояс ${tz} - прямой заход из РФ.`,
+      reasonEn: `Russian IP (${signals.ipCity || 'RU'}) and timezone ${tz} - direct RU visitor.`,
       recommendedLang: 'ru',
       recommendedCurrency: 'RUB',
       recommendedPaymentRailsRu: ['СБП / карты РФ (₽)', 'Telegram Stars', 'Lava.top'],
@@ -272,10 +272,10 @@ export function evaluateGeoDecision(signals: GeoSignals, presetId: PresetId = 'l
       confidence: 'high',
       reasonRu: vpnSuspected
         ? `IP из ${signals.ipCountryName || ip} (${ip}), но часовой пояс ${tz} → Беларусь / СНГ через VPN. Даём RU + гибкий выбор ₽ / €.`
-        : `Регион Беларусь / СНГ (IP: ${ip || '—'}, пояс ${tz}). Показываем RU с переключением ₽ / €.`,
+        : `Регион Беларусь / СНГ (IP: ${ip || '-'}, пояс ${tz}). Показываем RU с переключением ₽ / €.`,
       reasonEn: vpnSuspected
         ? `IP from ${signals.ipCountryName || ip} (${ip}), but timezone ${tz} → Belarus / CIS behind VPN. Showing RU + flexible RUB/EUR.`
-        : `Belarus / CIS region (IP: ${ip || '—'}, timezone ${tz}). Showing RU with RUB/EUR switcher.`,
+        : `Belarus / CIS region (IP: ${ip || '-'}, timezone ${tz}). Showing RU with RUB/EUR switcher.`,
       recommendedLang: 'ru',
       recommendedCurrency: 'RUB',
       recommendedPaymentRailsRu: ['Карты РБ / РФ (₽ / BYN)', 'Visa / Mastercard (€)', 'Telegram Stars'],

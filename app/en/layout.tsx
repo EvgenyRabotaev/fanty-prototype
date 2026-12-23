@@ -1,7 +1,7 @@
 import '../globals.css';
 import { SITE } from '../../lib/seo';
 export const metadata = {
-  title: 'YesYes — say yes to each other',
+  title: 'YesYes - say yes to each other',
   robots: { index: false, follow: true },
   alternates: { canonical: SITE + '/' },
 };

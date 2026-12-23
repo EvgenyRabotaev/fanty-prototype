@@ -12,22 +12,22 @@ import { LangDropdown } from './LangDropdown';
 const FREE_COPY: Record<IntlLang, { title: string; body: string; items: string[] }> = {
   de: {
     title: 'Das komplette Spiel ist kostenlos',
-    body: 'Alle 4 Stufen, alle Themen-Decks und alle gemeinsamen Matches — ohne Anmeldung und ohne Zahlung.',
+    body: 'Alle 4 Stufen, alle Themen-Decks und alle gemeinsamen Matches - ohne Anmeldung und ohne Zahlung.',
     items: ['400 Karten: Klassik, Valentinstag & Fernbeziehung', 'Spiel auf zwei Handys per QR-Code oder Link', 'Überspringen jederzeit ohne Folgen'],
   },
   es: {
     title: 'El juego completo es gratis',
-    body: 'Los 4 niveles, todas las barajas temáticas y todas vuestras coincidencias — sin registro y sin pagos.',
+    body: 'Los 4 niveles, todas las barajas temáticas y todas vuestras coincidencias - sin registro y sin pagos.',
     items: ['400 cartas: Clásica, San Valentín y A distancia', 'Juego en dos móviles con código QR o enlace', 'Podéis saltar cualquier carta sin consecuencias'],
   },
   fr: {
     title: 'Le jeu complet est gratuit',
-    body: 'Les 4 niveaux, tous les decks thématiques et toutes vos correspondances — sans inscription ni paiement.',
+    body: 'Les 4 niveaux, tous les decks thématiques et toutes vos correspondances - sans inscription ni paiement.',
     items: ['400 cartes : Classique, Saint-Valentin & À distance', 'Jeu sur deux téléphones via QR code ou lien', 'Passez une carte à tout moment, sans conséquence'],
   },
   pl: {
     title: 'Cała gra jest bezpłatna',
-    body: 'Wszystkie 4 poziomy, wszystkie talie tematyczne i wszystkie Wasze dopasowania — bez rejestracji i bez płatności.',
+    body: 'Wszystkie 4 poziomy, wszystkie talie tematyczne i wszystkie Wasze dopasowania - bez rejestracji i bez płatności.',
     items: ['400 kart: Klasyka, Walentynki i Na odległość', 'Gra na dwóch telefonach przez kod QR lub link', 'Każdą kartę można pominąć bez konsekwencji'],
   },
 };

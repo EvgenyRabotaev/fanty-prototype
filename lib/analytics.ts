@@ -389,14 +389,14 @@ function dispatchExternalAdapters(event: AnalyticsEvent, consent: CookieConsentS
    * ========================================================================= */
 
   /* =========================================================================
-   * 2. POSTHOG EU ADAPTER (https://eu.i.posthog.com — GDPR-safe Frankfurt cloud)
+   * 2. POSTHOG EU ADAPTER (https://eu.i.posthog.com - GDPR-safe Frankfurt cloud)
    *
    * const ph = (window as unknown as { posthog?: { capture: (n: string, p: unknown) => void } }).posthog;
    * if (ph) ph.capture(event.type, { ...event.payload, geo_bucket: event.geoBucket, path: event.path });
    * ========================================================================= */
 
   /* =========================================================================
-   * 3. YANDEX METRIKA ADAPTER (STRICTLY RU_DIRECT & BY ONLY — never EU/US)
+   * 3. YANDEX METRIKA ADAPTER (STRICTLY RU_DIRECT & BY ONLY - never EU/US)
    *
    * if (event.geoBucket === 'RU_DIRECT' || event.geoBucket === 'BY') {
    *   const ym = (window as unknown as { ym?: (id: number, fn: string, ...args: unknown[]) => void }).ym;

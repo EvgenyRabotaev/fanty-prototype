@@ -52,7 +52,7 @@ export function GuidesHubClient() {
           <h1 className="ig-h1">YesYes Couples Guides & Playable Ideas</h1>
           <p className="ig-lead">
             Practical, tasteful date-night blueprints, long-distance rituals, boutique hotel ideas, and romantic
-            prompts across EN, RU, DE, ES, FR, and PL — each with an embedded 5-card playable mini-deck.
+            prompts across EN, RU, DE, ES, FR, and PL - each with an embedded 5-card playable mini-deck.
           </p>
 
           <div className="ig-level-pills" role="tablist" aria-label="Filter guides by language">
