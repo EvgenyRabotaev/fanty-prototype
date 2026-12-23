@@ -113,7 +113,7 @@ body.scrolled .top{background:rgba(13,6,16,.72);backdrop-filter:blur(18px);-webk
 .xmode>div{flex:1}.xmode p{color:var(--muted);font-size:14px}.xmode h3{font-size:18px}
 .xm-ico{font-size:24px;width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:16px;background:var(--glass2)}
 /* faq */
-.faq{display:grid;gap:12px;max-width:880px}
+.faq{display:grid;gap:12px;width:100%;max-width:none}
 .faq details{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px 24px;transition:background .2s}
 .faq details[open]{background:var(--glass2)}
 .faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -303,32 +303,6 @@ body.inroom main{padding-bottom:64px}
 .rqr-copy{width:min(280px,78vw);justify-content:center}
 @media(min-width:860px){.rqr,.rqr-copy{width:340px}.rqr{padding:22px}}
 
-/* ---------- 30-second Hero "Feel the Magic" hook ---------- */
-.magic-hook{max-width:1120px;margin:28px auto 0;padding:0 20px}
-.magic-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);font-size:14px;color:rgba(255,244,248,.88);margin-bottom:18px}
-.ms-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,rgba(255,92,138,.25),rgba(155,123,255,.25));border:1px solid rgba(255,122,168,.35);font-weight:700;font-size:12px;color:#ffd4e1;white-space:nowrap}
-.magic-box{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;padding:24px;border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,92,138,.05));border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -28px rgba(0,0,0,.65)}
-@media(min-width:820px){.magic-box{grid-template-columns:1.15fr .85fr;padding:30px 34px;gap:32px}}
-.magic-copy h2{margin:6px 0 10px;font-size:clamp(22px,3vw,30px);line-height:1.15}
-.magic-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
-.magic-btns .btn{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;font-size:15px;line-height:1.25;text-align:center;white-space:normal;gap:6px;border:1px solid transparent;margin:0}
-.magic-btns .btn.ghost{border-color:rgba(255,255,255,.16)}
-.magic-btns .btn[data-go="survey"]{grid-column:1/-1;border-color:rgba(255,179,161,.38);background:rgba(255,92,138,.08)}
-.magic-btns .btn[data-go="survey"]:hover{background:rgba(255,92,138,.16)}
-.magic-btns .btn:active{transform:translateY(0) scale(.98)}
-@media(max-width:560px){.magic-btns{grid-template-columns:minmax(0,1fr)}}
-.magic-stage{perspective:1000px;display:flex;justify-content:center}
-.magic-card{position:relative;width:min(340px,100%);min-height:230px;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,.8,.26,1)}
-.magic-card.flipped{transform:rotateY(180deg)}
-.mc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 44px -18px rgba(0,0,0,.6)}
-.mc-back{background:radial-gradient(circle at 20% 15%,rgba(255,122,168,.28),transparent 55%),radial-gradient(circle at 85% 85%,rgba(155,123,255,.26),transparent 55%),#190d1b;align-items:center;text-align:center;justify-content:center;gap:10px}
-.mc-badge{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#ffd8e6}
-.mc-heart{font-size:38px;line-height:1;background:linear-gradient(135deg,#ffb3a1,#ff5c8a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:4px 0}
-.mc-sub{font-size:12.5px;color:rgba(255,240,246,.65)}
-.mc-front{transform:rotateY(180deg);background:linear-gradient(160deg,#231124,#140a16);border-color:color-mix(in srgb,var(--acc,#ff7aa8) 45%,rgba(255,255,255,.15))}
-.mc-top,.mc-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,240,246,.72);gap:8px}
-.mc-text{margin:12px 0;font-size:15.5px;line-height:1.48;color:#fff7fa}
-
 /* ---------- Pack Selector (Classic / Valentine's / LDR) ---------- */
 .packpick{margin:0 0 18px}
 .packrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -348,3 +322,23 @@ body.inroom main{padding-bottom:64px}
 /* ---------- Match screen (free release): matched cards preview ---------- */
 @media(min-width:640px){.mp-preview-grid--all{grid-template-columns:repeat(3,1fr)}}
 .mp-more{margin:-8px 0 16px;font-size:13.5px;text-align:center}
+
+/* ---------- Header language dropdown (RU / EN / DE / ES / FR / PL) ---------- */
+.langdrop{position:relative;display:inline-flex;flex:none}
+.lang-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;letter-spacing:.03em;transition:background .2s,border-color .2s}
+.lang-toggle:hover,.langdrop.open .lang-toggle{background:var(--glass2);border-color:rgba(255,255,255,.18)}
+.lang-chev{opacity:.75;transition:transform .2s}
+.langdrop.open .lang-chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:196px;max-width:calc(100vw - 24px);padding:6px;border-radius:16px;background:rgba(22,9,20,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 44px -14px rgba(0,0,0,.75),0 0 0 1px rgba(255,92,138,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:2px;animation:langIn .16s ease-out}
+.lang-menu[hidden]{display:none}
+@keyframes langIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.lang-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.2;white-space:nowrap;transition:background .15s}
+.lang-opt:hover,.lang-opt:focus-visible{background:rgba(255,255,255,.08);outline:none}
+.lang-opt .lang-code{flex:none;width:24px;font-weight:700;font-size:12.5px;letter-spacing:.04em;color:var(--rose)}
+.lang-opt .lang-name{flex:1}
+.lang-opt .lang-check{flex:none;opacity:0;color:var(--pink);font-weight:700}
+.lang-opt.is-active{background:linear-gradient(135deg,rgba(255,92,138,.22),rgba(155,123,255,.18))}
+.lang-opt.is-active .lang-check{opacity:1}
+@media(max-width:380px){.lang{padding:8px 11px}.lang-menu{min-width:180px}}
+/* keep the open language menu above the compact cookie pill (mobile, z-index 65) */
+.top:has(.langdrop.open){z-index:80}

@@ -4,17 +4,10 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { INTL_LOCALES, type HeatLevel } from '../data/intl-decks';
 import { PSEO_GUIDES } from '../data/pseo-guides';
-import { BASE, type AppLang, type IntlLang, LANG_PATHS } from '../lib/seo';
+import { BASE, type IntlLang, LANG_PATHS } from '../lib/seo';
 import { trackEvent } from '../lib/analytics';
+import { LangDropdown } from './LangDropdown';
 
-const ALL_LANGS: { code: AppLang; label: string }[] = [
-  { code: 'en', label: 'EN' },
-  { code: 'ru', label: 'RU' },
-  { code: 'de', label: 'DE' },
-  { code: 'es', label: 'ES' },
-  { code: 'fr', label: 'FR' },
-  { code: 'pl', label: 'PL' },
-];
 
 const FREE_COPY: Record<IntlLang, { title: string; body: string; items: string[] }> = {
   de: {
@@ -101,18 +94,7 @@ export function IntlLanding({ lang }: { lang: IntlLang }) {
         </Link>
 
         <div className="ig-nav-right">
-          <nav className="ig-lang-bar" aria-label="Language switcher">
-            {ALL_LANGS.map((l) => (
-              <a
-                key={l.code}
-                href={BASE + LANG_PATHS[l.code]}
-                className={`ig-lang-pill ${l.code === lang ? 'is-active' : ''}`}
-                hrefLang={l.code}
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
+          <LangDropdown current={lang} />
           <Link href="/guides/" className="ig-guides-link">
             Guides (20)
           </Link>

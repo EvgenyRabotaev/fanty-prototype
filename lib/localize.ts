@@ -14,5 +14,5 @@ export function localizedMarkup(lang: 'ru' | 'en'): string {
     .replace(/placeholder="[^"]*"([^>]*data-ph="([^"]+)")/g, (m, rest, key) =>
       en[key] ? `placeholder="${en[key].replace(/"/g, '&quot;')}"${rest}` : m)
     .replace(/(<span id="brand2">)[^<]*/, '$1YesYes')
-    .replace(/RU \/ EN(?=<\/button>)/, 'EN / RU');
+    .replace('<span class="lang-cur" id="langCur">RU</span>', '<span class="lang-cur" id="langCur">EN</span>');
 }
