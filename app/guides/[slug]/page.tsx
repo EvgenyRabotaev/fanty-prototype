@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PSEO_GUIDES, GUIDE_UI, getGuideBySlug, getRelatedGuides } from '../../../data/pseo-guides';
-import { SITE, ogFor, BASE, LANG_PATHS, ALL_LANG_ALTERNATES, type AppLang } from '../../../lib/seo';
+import { PSEO_GUIDES_RU_ONLY, GUIDE_UI, getGuideBySlug, getRelatedGuides } from '../../../data/pseo-guides';
+import { SITE, ogFor, BASE } from '../../../lib/seo';
 import { GuideMiniDeckWidget, GuideFaqAccordion } from '../../../components/GuideInteractiveWidgets';
 
 export function generateStaticParams() {
-  return PSEO_GUIDES.map((g) => ({ slug: g.slug }));
+  return PSEO_GUIDES_RU_ONLY.map((g) => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({
@@ -26,10 +26,6 @@ export async function generateMetadata({
     description: guide.description,
     alternates: {
       canonical,
-      languages: {
-        [guide.lang]: canonical,
-        'x-default': SITE + '/guides/',
-      },
     },
     openGraph: {
       type: 'article',
@@ -55,7 +51,7 @@ export default async function GuideArticlePage({
   const ui = GUIDE_UI[guide.lang];
   const related = getRelatedGuides(guide);
   const canonical = `${SITE}/guides/${guide.slug}/`;
-  const mainGameUrl = BASE + LANG_PATHS[guide.lang];
+  const mainGameUrl = BASE + '/';
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -74,7 +70,7 @@ export default async function GuideArticlePage({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'YesYes', item: SITE + LANG_PATHS[guide.lang] },
+      { '@type': 'ListItem', position: 1, name: 'YesYes', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: ui.guidesLabel, item: SITE + '/guides/' },
       { '@type': 'ListItem', position: 3, name: guide.title, item: canonical },
     ],
@@ -98,18 +94,6 @@ export default async function GuideArticlePage({
         </a>
 
         <div className="ig-nav-right">
-          <nav className="ig-lang-bar" aria-label="Language switcher">
-            {(['en', 'ru', 'de', 'es', 'fr', 'pl'] as AppLang[]).map((l) => (
-              <a
-                key={l}
-                href={BASE + LANG_PATHS[l]}
-                className={`ig-lang-pill ${l === guide.lang ? 'is-active' : ''}`}
-                hrefLang={l}
-              >
-                {l.toUpperCase()}
-              </a>
-            ))}
-          </nav>
           <Link href="/guides/" className="ig-guides-link">
             {ui.guidesLabel}
           </Link>
@@ -127,8 +111,6 @@ export default async function GuideArticlePage({
       <main>
         <article className="ig-hero">
           <div className="ig-badge">
-            <span>{guide.lang.toUpperCase()}</span>
-            <span>·</span>
             <span>{guide.category}</span>
             <span>·</span>
             <span>
@@ -202,11 +184,9 @@ export default async function GuideArticlePage({
               <Link key={r.slug} href={`/guides/${r.slug}/`} className="ig-guide-card">
                 <div>
                   <div className="ig-guide-meta">
-                    <span>{r.lang.toUpperCase()}</span>
-                    <span>·</span>
                     <span>{r.category}</span>
                     <span>·</span>
-                    <span>{r.readMinutes} min</span>
+                    <span>{r.readMinutes} мин</span>
                   </div>
                   <h3>{r.title}</h3>
                   <p>{r.description}</p>
@@ -221,13 +201,6 @@ export default async function GuideArticlePage({
       <footer className="ig-footer">
         <span>YesYes · {guide.category}</span>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          {Object.keys(ALL_LANG_ALTERNATES)
-            .filter((k) => k !== 'x-default')
-            .map((l) => (
-              <a key={l} href={BASE + LANG_PATHS[l as AppLang]}>
-                {l.toUpperCase()}
-              </a>
-            ))}
           <Link href="/guides/">{ui.guidesLabel}</Link>
         </div>
       </footer>

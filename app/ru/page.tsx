@@ -1,2 +1,2 @@
-import Home from '../../components/Home';
-export default function Page() { return <Home lang="ru" />; }
+import RedirectRoot from './RedirectRoot';
+export default function Page() { return <RedirectRoot />; }

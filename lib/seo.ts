@@ -46,7 +46,7 @@ const copy: Record<AppLang, { title: string; description: string; og: string; lo
       'YesYes - игра для пар 18+: тайный опрос на двух телефонах, в колоду попадает только то, на что вы оба сказали «да». Карточки-фанты - нежно, чувственно, без пошлости.',
     og: 'Скажите «да» друг другу. Тайный опрос желаний, колода из совпадений, карточки-фанты для пар.',
     locale: 'ru_RU',
-    path: '/ru/',
+    path: '/',
   },
   en: {
     title: 'YesYes - say yes to each other. A couples game 18+',
@@ -106,9 +106,9 @@ export function metaFor(lang: AppLang): Metadata {
     description: c.description,
     manifest: BASE + '/manifest.webmanifest',
     icons: { icon: [{ url: BASE + '/favicon.svg', type: 'image/svg+xml' }] },
+    // RU-first MVP: single Russian site at root, no hreflang alternates for now
     alternates: {
       canonical: SITE + c.path,
-      languages: ALL_LANG_ALTERNATES,
     },
     openGraph: {
       type: 'website',

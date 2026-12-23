@@ -12,16 +12,19 @@ export const PSEO_GUIDES: PseoGuide[] = [
   ...PSEO_GUIDES_INTL,
 ];
 
+// RU-first MVP: only Russian guides are published
+export const PSEO_GUIDES_RU_ONLY: PseoGuide[] = PSEO_GUIDES.filter((g) => g.lang === 'ru');
+
 export function getGuideBySlug(slug: string): PseoGuide | undefined {
-  return PSEO_GUIDES.find((g) => g.slug === slug);
+  return PSEO_GUIDES_RU_ONLY.find((g) => g.slug === slug);
 }
 
 export function getRelatedGuides(guide: PseoGuide): PseoGuide[] {
   const mapped = guide.relatedSlugs
-    .map((s) => PSEO_GUIDES.find((g) => g.slug === s))
+    .map((s) => PSEO_GUIDES_RU_ONLY.find((g) => g.slug === s))
     .filter((g): g is PseoGuide => Boolean(g));
   if (mapped.length >= 4) return mapped.slice(0, 4);
-  const extras = PSEO_GUIDES.filter((g) => g.slug !== guide.slug && !mapped.some((m) => m.slug === g.slug));
+  const extras = PSEO_GUIDES_RU_ONLY.filter((g) => g.slug !== guide.slug && !mapped.some((m) => m.slug === g.slug));
   return [...mapped, ...extras].slice(0, 4);
 }
 
@@ -65,7 +68,7 @@ export const GUIDE_UI: Record<
     savedCount: (n, total) => `Отложено в мини-колоду: ${n} из ${total}`,
     ctaTitle: 'Готовы сыграть на двух телефонах?',
     ctaBody: 'Откройте приватную комнату YesYes - никто не увидит ваши «нет», в колоду попадут только взаимные «да».',
-    ctaBtn: 'Открыть YesYes (RU) →',
+    ctaBtn: 'Открыть YesYes →',
     faqTitle: 'Частые вопросы',
     relatedTitle: 'Похожие гайды для пар',
     readTimeSuffix: 'мин чтения',

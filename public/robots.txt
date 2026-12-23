@@ -3,4 +3,4 @@ Allow: /
 Allow: /guides/
 Disallow: /admin/
 
-Sitemap: https://yesyesgame.app/sitemap.xml
+Sitemap: https://evgenyrabotaev.github.io/fanty-prototype/sitemap.xml

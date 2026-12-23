@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import type { GuideFaq, GuideMiniCard } from '../data/pseo-types';
 import { GUIDE_UI } from '../data/pseo-guides';
-import { BASE, LANG_PATHS, type AppLang } from '../lib/seo';
+import { BASE, type AppLang } from '../lib/seo';
 import { trackEvent } from '../lib/analytics';
 
 export function GuideMiniDeckWidget({
@@ -25,7 +25,7 @@ export function GuideMiniDeckWidget({
   const [flipped, setFlipped] = useState(true);
 
   const card = cards[idx % cards.length];
-  const gameUrl = BASE + LANG_PATHS[lang];
+  const gameUrl = BASE + '/'; // RU-first MVP: root is the Russian game
 
   function handleAction(want: boolean) {
     if (want && !savedIds.includes(card.id)) {

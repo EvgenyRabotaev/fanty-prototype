@@ -7,25 +7,25 @@ export const viewport = vp;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE + '/'),
-  title: 'YesYes Guides - 20 Couples Date Night & Game Guides in 6 Languages',
+  title: 'Гайды YesYes - идеи для вечера и игры для пар 18+',
   description:
-    'Explore 20 interactive couples guides across English, Russian, German, Spanish, French, and Polish - each with a playable 5-card mini-deck.',
+    'Гайды для пар от YesYes - сценарии вечера вдвоём, идеи на 14 февраля, игры на расстоянии и романтичные фанты, в каждом мини-колода из 5 карточек.',
   icons: { icon: [{ url: BASE + '/favicon.svg', type: 'image/svg+xml' }] },
   alternates: { canonical: SITE + '/guides/' },
   openGraph: {
     type: 'website',
     siteName: 'YesYes',
-    title: 'YesYes Guides - 20 Couples Date Night & Game Guides in 6 Languages',
-    description: 'Explore 20 interactive couples guides across 6 languages - each with a playable 5-card mini-deck.',
+    title: 'Гайды YesYes - идеи для вечера и игры для пар 18+',
+    description: 'Гайды для пар от YesYes, в каждом мини-колода из 5 карточек.',
     url: SITE + '/guides/',
-    images: ogFor('en', 'YesYes Guides', '').images,
+    images: ogFor('ru', 'Гайды YesYes', '').images,
   },
-  twitter: ogFor('en', 'YesYes Guides - 20 Couples Date Night & Game Guides in 6 Languages', 'Explore 20 interactive couples guides across 6 languages - each with a playable 5-card mini-deck.').twitter,
+  twitter: ogFor('ru', 'Гайды YesYes - идеи для вечера и игры для пар 18+', 'Гайды для пар от YesYes, в каждом мини-колода из 5 карточек.').twitter,
 };
 
 export default function GuidesLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
