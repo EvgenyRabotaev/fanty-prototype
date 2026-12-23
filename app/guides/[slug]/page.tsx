@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PSEO_GUIDES, GUIDE_UI, getGuideBySlug, getRelatedGuides } from '../../../data/pseo-guides';
-import { SITE, BASE, LANG_PATHS, ALL_LANG_ALTERNATES, type AppLang } from '../../../lib/seo';
+import { SITE, ogFor, BASE, LANG_PATHS, ALL_LANG_ALTERNATES, type AppLang } from '../../../lib/seo';
 import { GuideMiniDeckWidget, GuideFaqAccordion } from '../../../components/GuideInteractiveWidgets';
 
 export function generateStaticParams() {
@@ -19,6 +19,8 @@ export async function generateMetadata({
   if (!guide) return {};
 
   const canonical = `${SITE}/guides/${guide.slug}/`;
+  const ogKey = /valentin|14-fevral|fevral/.test(guide.slug) ? 'valentine' : /long-distance|rasstoyan|distance/.test(guide.slug) ? 'ldr' : guide.lang === 'ru' ? 'ru' : 'en';
+  const og = ogFor(ogKey, guide.metaTitle, guide.description);
   return {
     title: guide.metaTitle,
     description: guide.description,
@@ -35,8 +37,9 @@ export async function generateMetadata({
       description: guide.description,
       url: canonical,
       siteName: 'YesYes',
-      images: [SITE + '/favicon.svg'],
+      images: og.images,
     },
+    twitter: og.twitter,
   };
 }
 

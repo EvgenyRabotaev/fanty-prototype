@@ -3,6 +3,20 @@ import type { Metadata, Viewport } from 'next';
 export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://yesyesgame.app').replace(/\/$/, '');
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
+/** SITE already includes the base path (e.g. https://evgenyrabotaev.github.io/fanty-prototype), so do not add BASE here. */
+export type OgKey = 'ru' | 'en' | 'valentine' | 'ldr';
+export function ogImage(key: OgKey, alt: string) {
+  const url = SITE + '/og/og-' + key + '.png';
+  return { url, width: 1200, height: 630, alt, type: 'image/png' };
+}
+export function ogFor(key: OgKey, title: string, description: string) {
+  const img = ogImage(key, title);
+  return {
+    images: [img],
+    twitter: { card: 'summary_large_image' as const, title, description, images: [img.url] },
+  };
+}
+
 export type AppLang = 'en' | 'ru' | 'de' | 'es' | 'fr' | 'pl';
 export type IntlLang = 'de' | 'es' | 'fr' | 'pl';
 
@@ -85,6 +99,7 @@ export const viewport: Viewport = {
 
 export function metaFor(lang: AppLang): Metadata {
   const c = copy[lang];
+  const og = ogFor(lang === 'ru' ? 'ru' : 'en', c.title, c.og);
   return {
     metadataBase: new URL(SITE + '/'),
     title: c.title,
@@ -102,8 +117,9 @@ export function metaFor(lang: AppLang): Metadata {
       description: c.og,
       locale: c.locale,
       url: SITE + c.path,
-      images: [SITE + '/favicon.svg'],
+      images: og.images,
     },
+    twitter: og.twitter,
   };
 }
 
