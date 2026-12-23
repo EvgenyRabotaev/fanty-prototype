@@ -345,7 +345,7 @@ export const PSEO_GUIDES_EN: PseoGuide[] = [
     ],
     faqs: [
       { question: 'What should we pack for a romantic boutique hotel weekend?', answer: 'A portable playlist, massage oil or scented lotion, one outfit that makes you feel confident, and a no-app couples game like YesYes on your phone.' },
-      { question: 'Do boutique hotels offer YesYes for guests?', answer: 'Yes — YesYes also offers a white-label QR table-tent experience for boutique hotels and glamping resorts.' },
+      { question: 'Can we play YesYes in a hotel room?', answer: 'Yes — open YesYes in the browser on both phones, connect with a link or QR code, and play from bed or the balcony.' },
       { question: 'What if we are tired after traveling to the hotel?', answer: 'Keep night one gentle: warm shower, room service, two Level 1 cards, and save the spicier levels for night two.' },
       { question: 'Does YesYes work on hotel Wi-Fi without downloads?', answer: 'Yes, it opens instantly in Safari or Chrome on both phones.' },
     ],

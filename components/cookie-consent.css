@@ -250,3 +250,16 @@
   border-color: rgba(232, 168, 124, 0.55);
   color: #f7cba9;
 }
+
+/* Mobile: dock the compact cookie pill under the header on the right, so it never covers
+   the room code, the room status bar or the game buttons at the bottom. */
+@media (max-width: 640px) {
+  .yy-cookie-reopen {
+    top: calc(66px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    left: auto;
+    bottom: auto;
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
+}

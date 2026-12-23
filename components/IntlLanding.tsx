@@ -16,15 +16,35 @@ const ALL_LANGS: { code: AppLang; label: string }[] = [
   { code: 'pl', label: 'PL' },
 ];
 
+const FREE_COPY: Record<IntlLang, { title: string; body: string; items: string[] }> = {
+  de: {
+    title: 'Das komplette Spiel ist kostenlos',
+    body: 'Alle 4 Stufen, alle Themen-Decks und alle gemeinsamen Matches — ohne Anmeldung und ohne Zahlung.',
+    items: ['400 Karten: Klassik, Valentinstag & Fernbeziehung', 'Spiel auf zwei Handys per QR-Code oder Link', 'Überspringen jederzeit ohne Folgen'],
+  },
+  es: {
+    title: 'El juego completo es gratis',
+    body: 'Los 4 niveles, todas las barajas temáticas y todas vuestras coincidencias — sin registro y sin pagos.',
+    items: ['400 cartas: Clásica, San Valentín y A distancia', 'Juego en dos móviles con código QR o enlace', 'Podéis saltar cualquier carta sin consecuencias'],
+  },
+  fr: {
+    title: 'Le jeu complet est gratuit',
+    body: 'Les 4 niveaux, tous les decks thématiques et toutes vos correspondances — sans inscription ni paiement.',
+    items: ['400 cartes : Classique, Saint-Valentin & À distance', 'Jeu sur deux téléphones via QR code ou lien', 'Passez une carte à tout moment, sans conséquence'],
+  },
+  pl: {
+    title: 'Cała gra jest bezpłatna',
+    body: 'Wszystkie 4 poziomy, wszystkie talie tematyczne i wszystkie Wasze dopasowania — bez rejestracji i bez płatności.',
+    items: ['400 kart: Klasyka, Walentynki i Na odległość', 'Gra na dwóch telefonach przez kod QR lub link', 'Każdą kartę można pominąć bez konsekwencji'],
+  },
+};
+
 export function IntlLanding({ lang }: { lang: IntlLang }) {
   const data = INTL_LOCALES[lang];
   const [selectedLevel, setSelectedLevel] = useState<HeatLevel | 'all'>('all');
   const [index, setIndex] = useState(0);
   const [votes, setVotes] = useState<Record<string, 'yes' | 'maybe' | 'no'>>({});
   const [showMatches, setShowMatches] = useState(false);
-  const [codeInput, setCodeInput] = useState('');
-  const [unlocked, setUnlocked] = useState(false);
-  const [codeError, setCodeError] = useState(false);
 
   const visibleCards = useMemo(
     () => (selectedLevel === 'all' ? data.cards : data.cards.filter((c) => c.level === selectedLevel)),
@@ -70,19 +90,7 @@ export function IntlLanding({ lang }: { lang: IntlLang }) {
     }
   }
 
-  function handleCodeSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const cleaned = codeInput.trim().toUpperCase();
-    if (cleaned === 'YESYES2027' || cleaned === 'YESYES') {
-      setUnlocked(true);
-      setCodeError(false);
-      trackEvent('access_code_activated', { lang, code: cleaned });
-    } else {
-      setCodeError(true);
-    }
-  }
-
-  const mainGameRoomUrl = `${BASE}/?room=1`;
+  const mainGameRoomUrl = `${BASE}/#room`;
 
   return (
     <div className="ig-shell">
@@ -246,69 +254,41 @@ export function IntlLanding({ lang }: { lang: IntlLang }) {
           </div>
         </section>
 
-        {/* Match-Screen Preview & Regional Pricing + Access Code */}
+        {/* Match-Screen Preview (free, all cards open) */}
         <section id="matches" className="ig-section">
           <h2 className="ig-section-title">{data.matchTitle}</h2>
           <p className="ig-section-sub">{data.matchSub}</p>
 
-          <div className="ig-match-grid">
+          <div className="ig-match-grid ig-match-grid--free">
             <div className="ig-match-list">
-              {matchedPreview.map((card, idx) => {
-                const isLocked = !unlocked && idx >= 2 && !showMatches;
-                return (
-                  <div key={card.id} className={`ig-match-item ${isLocked ? 'is-locked' : ''}`}>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--ig-gold)', marginBottom: 4 }}>
-                      {data.levelLabels[card.level]} · {isLocked ? '🔒' : '✓ Match'}
-                    </div>
-                    <div>{isLocked ? data.lockedCardHint : card.text}</div>
+              {matchedPreview.map((card) => (
+                <div key={card.id} className="ig-match-item">
+                  <div style={{ fontSize: '0.76rem', color: 'var(--ig-gold)', marginBottom: 4 }}>
+                    {data.levelLabels[card.level]} · ✓ Match
                   </div>
-                );
-              })}
-              {unlocked && <div className="ig-status-ok">✓ {data.matchUnlockedNote}</div>}
+                  <div>{card.text}</div>
+                </div>
+              ))}
             </div>
 
-            <div className="ig-paybox">
+            <div className="ig-paybox ig-freebox">
               <h3 style={{ margin: '0 0 6px', fontFamily: 'var(--ig-serif)', fontSize: '1.45rem' }}>
-                {data.paywallTitle}
+                {FREE_COPY[lang].title}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ig-muted)' }}>{data.paywallSub}</p>
-
-              <div className="ig-price-row">
-                <div className="ig-price-card">
-                  <div className="ig-price-val">{data.eveningPrice}</div>
-                  <div className="ig-price-lbl">{data.eveningLabel}</div>
-                </div>
-                <div className="ig-price-card is-best">
-                  <div className="ig-price-val">{data.foreverPrice}</div>
-                  <div className="ig-price-lbl">{data.foreverLabel}</div>
-                </div>
-              </div>
-
+              <p style={{ margin: '0 0 14px', fontSize: '0.92rem', color: 'var(--ig-muted)' }}>{FREE_COPY[lang].body}</p>
+              <ul className="ig-free-list">
+                {FREE_COPY[lang].items.map((it) => (
+                  <li key={it}>✓ {it}</li>
+                ))}
+              </ul>
               <a
                 href={mainGameRoomUrl}
                 className="ig-btn-primary"
                 style={{ width: '100%' }}
-                onClick={() => trackEvent('paywall_opened', { lang, price: data.foreverPrice })}
+                onClick={() => trackEvent('cta_click', { lang, target: 'matches_start_2phone_room' })}
               >
                 {data.ctaRoom}
               </a>
-
-              <form className="ig-code-form" onSubmit={handleCodeSubmit}>
-                <input
-                  type="text"
-                  className="ig-code-input"
-                  value={codeInput}
-                  onChange={(e) => setCodeInput(e.target.value)}
-                  placeholder={data.codePlaceholder}
-                  aria-label={data.codePlaceholder}
-                />
-                <button type="submit" className="ig-btn-secondary">
-                  {data.codeBtn}
-                </button>
-              </form>
-              <div style={{ fontSize: '0.78rem', color: 'var(--ig-soft)', marginTop: 6 }}>{data.codeHint}</div>
-              {unlocked && <div className="ig-status-ok">{data.codeOk}</div>}
-              {codeError && <div className="ig-status-err">{data.codeErr}</div>}
             </div>
           </div>
         </section>

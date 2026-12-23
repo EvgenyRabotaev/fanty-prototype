@@ -34,19 +34,6 @@ export interface IntlLocaleData {
   resetDeckBtn: string;
   matchTitle: string;
   matchSub: string;
-  matchUnlockedNote: string;
-  lockedCardHint: string;
-  paywallTitle: string;
-  paywallSub: string;
-  eveningPrice: string;
-  eveningLabel: string;
-  foreverPrice: string;
-  foreverLabel: string;
-  codePlaceholder: string;
-  codeBtn: string;
-  codeHint: string;
-  codeOk: string;
-  codeErr: string;
   guidesTitle: string;
   guidesAllLink: string;
   relatedGuideSlugs: string[];
@@ -102,19 +89,6 @@ export const INTL_LOCALES: Record<IntlLang, IntlLocaleData> = {
     resetDeckBtn: 'Neu mischen',
     matchTitle: 'Eure gemeinsamen Matches',
     matchSub: 'Genau so sieht euer Ergebnis-Bildschirm nach dem geheimen Check aus — nur gegenseitige Treffer.',
-    matchUnlockedNote: 'Vollzugang aktiv — alle 4 Stufen & Themen-Decks freigeschaltet.',
-    lockedCardHint: 'Weitere Matches im kompletten Deck freischalten',
-    paywallTitle: 'Volles Deck für eure Date-Night',
-    paywallSub: 'Einmalig zahlen, kein Abo — sofort auf beiden Handys nutzbar.',
-    eveningPrice: '€4.99',
-    eveningLabel: 'Abend-Pass · 7 Tage',
-    foreverPrice: '€9.99',
-    foreverLabel: 'Für immer · alle Decks',
-    codePlaceholder: 'Zugangscode (z. B. YESYES2027)',
-    codeBtn: 'Einlösen',
-    codeHint: 'Demo-Code zum Testen: YESYES2027',
-    codeOk: 'Code akzeptiert! Alle Stufen und Bonus-Decks sind jetzt freigeschaltet.',
-    codeErr: 'Dieser Code wurde nicht erkannt. Teste YESYES2027.',
     guidesTitle: 'Guides & Ideen für Paare auf Deutsch',
     guidesAllLink: 'Alle 20 Guides ansehen →',
     relatedGuideSlugs: ['spiele-fuer-paare-zuhause', 'date-night-ideen-fuer-paare'],
@@ -186,19 +160,6 @@ export const INTL_LOCALES: Record<IntlLang, IntlLocaleData> = {
     resetDeckBtn: 'Barajar de nuevo',
     matchTitle: 'Vuestras coincidencias secretas',
     matchSub: 'Así aparece la pantalla de resultados tras el cuestionario: únicamente deseos mutuos.',
-    matchUnlockedNote: 'Acceso completo activo — los 4 niveles y mazos especiales están desbloqueados.',
-    lockedCardHint: 'Desbloquea el resto de coincidencias en la baraja completa',
-    paywallTitle: 'Baraja completa para vuestra cita',
-    paywallSub: 'Pago único, sin suscripciones — disponible al instante en ambos teléfonos.',
-    eveningPrice: '€4.99',
-    eveningLabel: 'Pase Noche · 7 días',
-    foreverPrice: '€9.99',
-    foreverLabel: 'Para siempre · todo',
-    codePlaceholder: 'Código de acceso (ej. YESYES2027)',
-    codeBtn: 'Activar',
-    codeHint: 'Código de prueba: YESYES2027',
-    codeOk: '¡Código activado! Ya tienes todos los niveles y cartas desbloqueados.',
-    codeErr: 'Código no válido. Prueba con YESYES2027.',
     guidesTitle: 'Guías e ideas para parejas en español',
     guidesAllLink: 'Ver las 20 guías →',
     relatedGuideSlugs: ['juegos-para-parejas-en-casa', 'ideas-cita-romantica-en-casa'],
@@ -270,19 +231,6 @@ export const INTL_LOCALES: Record<IntlLang, IntlLocaleData> = {
     resetDeckBtn: 'Mélanger à nouveau',
     matchTitle: 'Vos envies partagées',
     matchSub: 'Voici l’écran que vous découvrez ensemble après le questionnaire : uniquement vos accords.',
-    matchUnlockedNote: 'Accès complet activé — les 4 niveaux et decks thématiques sont débloqués.',
-    lockedCardHint: 'Débloquez les autres matchs dans le deck complet',
-    paywallTitle: 'Le deck complet pour votre soirée',
-    paywallSub: 'Paiement unique, sans abonnement — actif immédiatement sur les deux téléphones.',
-    eveningPrice: '€4.99',
-    eveningLabel: 'Pass Soirée · 7 jours',
-    foreverPrice: '€9.99',
-    foreverLabel: 'À vie · tous les decks',
-    codePlaceholder: 'Code d’accès (ex. YESYES2027)',
-    codeBtn: 'Valider',
-    codeHint: 'Code démo à tester : YESYES2027',
-    codeOk: 'Code validé ! Tous les niveaux et cartes bonus sont débloqués.',
-    codeErr: 'Code non reconnu. Essayez YESYES2027.',
     guidesTitle: 'Guides & idées de soirées en français',
     guidesAllLink: 'Voir les 20 guides →',
     relatedGuideSlugs: ['jeux-de-couple-a-la-maison', 'idees-soiree-romantique-en-couple'],
@@ -354,19 +302,6 @@ export const INTL_LOCALES: Record<IntlLang, IntlLocaleData> = {
     resetDeckBtn: 'Potasuj ponownie',
     matchTitle: 'Wasze wspólne dopasowania',
     matchSub: 'Tak wygląda ekran wyników po tajnej ankiecie — wyłącznie wzajemne pragnienia.',
-    matchUnlockedNote: 'Pełny dostęp aktywny — wszystkie 4 poziomy i talie tematyczne są odblokowane.',
-    lockedCardHint: 'Odblokuj pozostałe dopasowania w pełnej talii',
-    paywallTitle: 'Pełna talia na Wasz wieczór',
-    paywallSub: 'Jednorazowa płatność bez subskrypcji — działa od razu na obu telefonach.',
-    eveningPrice: '19 zł',
-    eveningLabel: 'Karnet Wieczór · 7 dni',
-    foreverPrice: '39 zł',
-    foreverLabel: 'Na zawsze · wszystkie talie',
-    codePlaceholder: 'Kod dostępu (np. YESYES2027)',
-    codeBtn: 'Aktywuj',
-    codeHint: 'Kod testowy: YESYES2027',
-    codeOk: 'Kod przyjęty! Wszystkie poziomy i talie specjalne zostały odblokowane.',
-    codeErr: 'Nie rozpoznano kodu. Wypróbuj YESYES2027.',
     guidesTitle: 'Poradniki i pomysły dla par po polsku',
     guidesAllLink: 'Zobacz wszystkie 20 poradników →',
     relatedGuideSlugs: ['gry-dla-par-w-domu', 'pomysly-na-romantyczny-wieczor-we-dwoje'],

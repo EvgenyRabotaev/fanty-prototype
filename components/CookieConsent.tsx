@@ -3,103 +3,26 @@
 import './cookie-consent.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { COOKIE_UI, cookieCopy, detectCookieLang, type CookieLang } from './cookie-copy';
 import { useVariantGeo } from '../lib/use-variant-geo';
 import {
   CONSENT_EVENT_NAME,
   OPEN_BANNER_EVENT_NAME,
-  REGION_OVERRIDE_EVENT_NAME,
   detectGpcSignal,
   getDefaultConsentForRegion,
   initClientTracker,
   loadConsentState,
-  loadRegionOverride,
   resolveCookieRegion,
   saveConsentState,
-  setRegionOverride,
   type CookieConsentState,
   type CookieRegionMode,
 } from '../lib/analytics';
 
-interface RegionCopy {
-  flag: string;
-  badge: string;
-  lawTag: string;
-  title: string;
-  body: string;
-  extraNote?: string;
-  acceptLabel: string;
-  rejectLabel?: string;
-  settingsLabel: string;
-  ccpaOptOutLabel?: string;
-  strictOptIn: boolean;
-}
-
-const REGION_COPY: Record<CookieRegionMode, RegionCopy> = {
-  EU: {
-    flag: '🇪🇺',
-    badge: 'EU / UK · GDPR Opt-In',
-    lawTag: 'ePrivacy + GDPR',
-    title: 'Cookies & Privacy (18+)',
-    body: 'Мы используем обязательные cookies для работы комнаты на 2 телефона. Аналитика (PostHog EU) и маркетинг полностью заблокированы, пока вы не дадите явное согласие.',
-    extraNote: '18+ · Анонимная аналитика только после вашего выбора (Opt-In).',
-    acceptLabel: 'Принять все',
-    rejectLabel: 'Только необходимые',
-    settingsLabel: 'Настроить',
-    strictOptIn: true,
-  },
-  RU_DIRECT: {
-    flag: '🇷🇺',
-    badge: 'Россия · 152-ФЗ РФ',
-    lawTag: '152-ФЗ + РКН',
-    title: 'Файлы cookies и аналитика',
-    body: 'Мы используем cookies и анонимную статистику, чтобы улучшать карточки и игру для пар. Продолжая пользоваться сайтом, вы соглашаетесь с Политикой конфиденциальности.',
-    extraNote: 'Персональные данные не собираются · можно отключить аналитику в настройках.',
-    acceptLabel: 'Понятно, принять',
-    settingsLabel: 'Настроить',
-    strictOptIn: false,
-  },
-  RU_VPN: {
-    flag: '🛡️',
-    badge: 'РФ через VPN · GDPR (RU)',
-    lawTag: 'ЕС IP + RU язык',
-    title: 'Настройки cookies и приватности (18+)',
-    body: 'Вы зашли через европейский IP с русским языком браузера. По принципу наиболее строгого режима мы применяем защиту GDPR на русском: аналитика заблокирована до вашего согласия.',
-    extraNote: '18+ · Защита и по законам ЕС, и на понятном языке · PostHog EU only.',
-    acceptLabel: 'Принять все',
-    rejectLabel: 'Только необходимые',
-    settingsLabel: 'Настроить',
-    strictOptIn: true,
-  },
-  BY: {
-    flag: '🇧🇾',
-    badge: 'Беларусь · Закон № 99-З',
-    lawTag: 'НЦЗПД · 99-З',
-    title: 'Согласие на cookies и передачу данных',
-    body: 'Для аналитических и маркетинговых cookies требуется ваше согласие. Обработка статистики может включать трансграничную передачу обезличенных данных на серверы в ЕС (требование НЦЗПД).',
-    extraNote: 'Вы можете отказаться — базовая игра и комнаты на 2 телефона будут работать полностью.',
-    acceptLabel: 'Принять',
-    rejectLabel: 'Отказаться',
-    settingsLabel: 'Настроить',
-    strictOptIn: true,
-  },
-  US: {
-    flag: '🇺🇸',
-    badge: 'USA · CCPA / CPRA',
-    lawTag: 'Opt-Out + GPC',
-    title: 'Your Privacy Choices (18+)',
-    body: 'We use essential cookies for couple rooms and anonymous analytics to improve YesYes. Under California CCPA/CPRA you may opt out of analytics and marketing sharing at any time.',
-    acceptLabel: 'OK, Got It',
-    settingsLabel: 'Preferences',
-    ccpaOptOutLabel: 'Do Not Sell or Share My Personal Information',
-    strictOptIn: false,
-  },
-};
-
-export function CookieConsent() {
+export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionMode } = {}) {
   const pathname = usePathname();
   const geo = useVariantGeo();
   const [mounted, setMounted] = useState(false);
-  const [regionOverride, setRegionOverrideState] = useState<CookieRegionMode | null>(null);
+  const [uiLang, setUiLang] = useState<CookieLang>('en');
   const [consent, setConsent] = useState<CookieConsentState>(() => getDefaultConsentForRegion('EU'));
   const [bannerOpen, setBannerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -108,27 +31,29 @@ export function CookieConsent() {
   const [draftAnalytics, setDraftAnalytics] = useState(false);
   const [draftMarketing, setDraftMarketing] = useState(false);
   const [draftPreferences, setDraftPreferences] = useState(false);
+  const [inGame, setInGame] = useState(false);
+  const userOpenedRef = useRef(false);
 
-  const activeRegion = useMemo(
-    () => resolveCookieRegion(geo.decision, regionOverride),
-    [geo.decision, regionOverride]
-  );
+  // Public site always uses the real detected region (region previews live only in the hidden /admin/).
+  const activeRegion = useMemo(() => previewRegion ?? resolveCookieRegion(geo.decision, null), [geo.decision, previewRegion]);
 
   const regionRef = useRef<CookieRegionMode>(activeRegion);
   regionRef.current = activeRegion;
 
   useEffect(() => {
     setMounted(true);
+    setUiLang(detectCookieLang());
     setGpc(detectGpcSignal());
-    const savedOverride = loadRegionOverride();
-    setRegionOverrideState(savedOverride);
-
-    const initialRegion = resolveCookieRegion(geo.decision, savedOverride);
+    const initialRegion = resolveCookieRegion(geo.decision, null);
     const loaded = loadConsentState(initialRegion);
     setConsent(loaded);
     setDraftAnalytics(loaded.analytics);
     setDraftMarketing(loaded.marketing);
     setDraftPreferences(loaded.preferences);
+    if (previewRegion) {
+      setBannerOpen(true);
+      return;
+    }
     const isRoomJoin =
       typeof window !== 'undefined' &&
       (window.location.search.includes('room=') || window.location.hash.includes('join='));
@@ -137,17 +62,8 @@ export function CookieConsent() {
     }
 
     const onOpenBanner = (ev: Event) => {
-      const detail = (ev as CustomEvent<{ regionMode?: CookieRegionMode }>).detail;
-      if (detail?.regionMode) {
-        setRegionOverrideState(detail.regionMode);
-      }
       setSettingsOpen(false);
       setBannerOpen(true);
-    };
-
-    const onRegionOverride = (ev: Event) => {
-      const detail = (ev as CustomEvent<{ mode: CookieRegionMode | null }>).detail;
-      setRegionOverrideState(detail?.mode ?? null);
     };
 
     const onConsentChanged = (ev: Event) => {
@@ -161,21 +77,19 @@ export function CookieConsent() {
     };
 
     window.addEventListener(OPEN_BANNER_EVENT_NAME, onOpenBanner);
-    window.addEventListener(REGION_OVERRIDE_EVENT_NAME, onRegionOverride);
     window.addEventListener(CONSENT_EVENT_NAME, onConsentChanged);
     return () => {
       window.removeEventListener(OPEN_BANNER_EVENT_NAME, onOpenBanner);
-      window.removeEventListener(REGION_OVERRIDE_EVENT_NAME, onRegionOverride);
       window.removeEventListener(CONSENT_EVENT_NAME, onConsentChanged);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || previewRegion) return;
     const cleanup = initClientTracker(() => regionRef.current);
     return cleanup;
-  }, [mounted, pathname]);
+  }, [mounted, pathname, previewRegion]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -188,11 +102,43 @@ export function CookieConsent() {
     }
   }, [mounted, activeRegion, consent.decided, consent.regionMode]);
 
+
+  // While a couple is inside the game flow (levels, room/QR, survey, cards) an undecided banner
+  // collapses to the compact pill so it never covers the QR code, join button or game controls.
+  useEffect(() => {
+    if (!mounted || previewRegion) return;
+    const compute = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const h = window.location.hash;
+      const join = sp.has('room') || sp.has('join') || h.indexOf('#join=') === 0;
+      const active = document.querySelector('main .view.active');
+      const inFlow = !!active && active.id !== 'v-home';
+      setInGame(join || inFlow || document.body.classList.contains('inroom'));
+    };
+    compute();
+    const mo = new MutationObserver(compute);
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+    window.addEventListener('hashchange', compute);
+    window.addEventListener('popstate', compute);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener('hashchange', compute);
+      window.removeEventListener('popstate', compute);
+    };
+  }, [mounted, pathname, previewRegion]);
+
   if (!mounted) return null;
 
-  const copy = REGION_COPY[activeRegion];
+  const copy = cookieCopy(activeRegion, uiLang);
+  const ui = COOKIE_UI[uiLang];
 
+  const previewOnly = Boolean(previewRegion);
   const handleAcceptAll = () => {
+    if (previewOnly) {
+      setBannerOpen(true);
+      setSettingsOpen(false);
+      return;
+    }
     const saved = saveConsentState(
       {
         analytics: true,
@@ -205,10 +151,15 @@ export function CookieConsent() {
     );
     setConsent(saved);
     setBannerOpen(false);
+    userOpenedRef.current = false;
     setSettingsOpen(false);
   };
 
   const handleRejectNonEssential = () => {
+    if (previewOnly) {
+      setSettingsOpen(false);
+      return;
+    }
     const saved = saveConsentState(
       {
         analytics: false,
@@ -221,10 +172,15 @@ export function CookieConsent() {
     );
     setConsent(saved);
     setBannerOpen(false);
+    userOpenedRef.current = false;
     setSettingsOpen(false);
   };
 
   const handleCcpaOptOut = () => {
+    if (previewOnly) {
+      setSettingsOpen(false);
+      return;
+    }
     const saved = saveConsentState(
       {
         analytics: false,
@@ -237,10 +193,15 @@ export function CookieConsent() {
     );
     setConsent(saved);
     setBannerOpen(false);
+    userOpenedRef.current = false;
     setSettingsOpen(false);
   };
 
   const handleSaveCustom = () => {
+    if (previewOnly) {
+      setSettingsOpen(false);
+      return;
+    }
     const saved = saveConsentState(
       {
         analytics: draftAnalytics,
@@ -253,6 +214,7 @@ export function CookieConsent() {
     );
     setConsent(saved);
     setBannerOpen(false);
+    userOpenedRef.current = false;
     setSettingsOpen(false);
   };
 
@@ -263,28 +225,30 @@ export function CookieConsent() {
     setSettingsOpen((v) => !v);
   };
 
-  if (!bannerOpen) {
+  const collapsed = !bannerOpen || (inGame && !consent.decided && !userOpenedRef.current);
+  if (collapsed && !previewRegion) {
     return (
       <button
         type="button"
         className="yy-cookie-reopen"
         data-track="cookie_reopen_pill"
         onClick={() => {
+          userOpenedRef.current = true;
           setSettingsOpen(false);
           setBannerOpen(true);
         }}
-        title="Настройки cookies / Режим региона"
-        aria-label="Открыть настройки cookies"
+        title={ui.reopen}
+        aria-label={ui.reopen}
       >
         <span aria-hidden="true">🍪</span>
-        <span className="yy-cookie-reopen-label">Куки · {activeRegion}</span>
+        <span className="yy-cookie-reopen-label">{ui.reopen}</span>
       </button>
     );
   }
 
   return (
     <aside
-      className="yy-cookie-banner"
+      className={'yy-cookie-banner' + (previewRegion ? ' yy-cookie-banner--preview' : '')}
       role="dialog"
       aria-modal="false"
       aria-label="Cookie Consent"
@@ -305,7 +269,7 @@ export function CookieConsent() {
         <button
           type="button"
           className="yy-cookie-x"
-          aria-label="Свернуть баннер"
+          aria-label={ui.close}
           onClick={() => setBannerOpen(false)}
         >
           ×
@@ -320,15 +284,15 @@ export function CookieConsent() {
         <div className="yy-cookie-settings">
           <label className="yy-cookie-row is-locked">
             <div>
-              <strong>Обязательные (Necessary)</strong>
-              <span>Состояние игры, язык, выбор куки</span>
+              <strong>{ui.necessary}</strong>
+              <span>{ui.necessaryDesc}</span>
             </div>
             <input type="checkbox" checked disabled readOnly />
           </label>
           <label className="yy-cookie-row">
             <div>
-              <strong>Аналитика (Analytics)</strong>
-              <span>PostHog EU / Supabase / Метрика (РФ/РБ)</span>
+              <strong>{ui.analytics}</strong>
+              <span>{ui.analyticsDesc}</span>
             </div>
             <input
               type="checkbox"
@@ -338,8 +302,8 @@ export function CookieConsent() {
           </label>
           <label className="yy-cookie-row">
             <div>
-              <strong>Маркетинг (Marketing)</strong>
-              <span>UTM-атрибуция, промокоды, B2B-партнёры</span>
+              <strong>{ui.marketing}</strong>
+              <span>{ui.marketingDesc}</span>
             </div>
             <input
               type="checkbox"
@@ -349,8 +313,8 @@ export function CookieConsent() {
           </label>
           <label className="yy-cookie-row">
             <div>
-              <strong>Персонализация (Preferences)</strong>
-              <span>Запоминание уровня откровенности и темы</span>
+              <strong>{ui.preferences}</strong>
+              <span>{ui.preferencesDesc}</span>
             </div>
             <input
               type="checkbox"
@@ -370,14 +334,14 @@ export function CookieConsent() {
               data-track="cookie_save_custom"
               onClick={handleSaveCustom}
             >
-              Сохранить выбор
+              {ui.save}
             </button>
             <button
               type="button"
               className="yy-cookie-btn yy-cookie-btn--ghost"
               onClick={() => setSettingsOpen(false)}
             >
-              Назад
+              {ui.back}
             </button>
           </>
         ) : (
@@ -426,19 +390,6 @@ export function CookieConsent() {
         </button>
       )}
 
-      <div className="yy-cookie-quick-regions" aria-label="Тест режима региона">
-        <span>Режим:</span>
-        {(['EU', 'RU_DIRECT', 'RU_VPN', 'BY', 'US'] as CookieRegionMode[]).map((m) => (
-          <button
-            key={m}
-            type="button"
-            className={activeRegion === m ? 'is-on' : ''}
-            onClick={() => setRegionOverride(m)}
-          >
-            {m === 'RU_DIRECT' ? 'RU' : m === 'RU_VPN' ? 'RU·VPN' : m}
-          </button>
-        ))}
-      </div>
     </aside>
   );
 }

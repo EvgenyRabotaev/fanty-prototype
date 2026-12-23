@@ -405,7 +405,7 @@ a {
   color: var(--ig-muted);
 }
 
-/* Match Preview & Paywall */
+/* Match Preview */
 .ig-match-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -652,3 +652,8 @@ a {
     padding: 12px 12px 84px;
   }
 }
+
+/* Free release: match preview without pricing */
+.ig-freebox .ig-free-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:0.9rem;color:var(--ig-text, #f7eef0)}
+.ig-freebox .ig-free-list li{color:#b9f2cf}
+.ig-freebox .ig-btn-primary{display:inline-flex;justify-content:center;text-align:center}

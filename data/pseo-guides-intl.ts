@@ -135,7 +135,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { question: 'Wie oft sollten Paare eine Date-Night einplanen?', answer: 'Einmal pro Woche oder alle zwei Wochen für 60–90 ungestörte Minuten wirkt Wunder für Nähe und Leichtigkeit.' },
       { question: 'Was tun, wenn wir nach der Arbeit eigentlich müde sind?', answer: 'Haltet die Date-Night bewusst sanft: Essen bestellen, warmes Licht, 5 Minuten Massage und 4 leichte Karten aus Stufe 1.' },
       { question: 'Kann man YesYes auch unterwegs oder im Hotel spielen?', answer: 'Ja, das Spiel läuft auf jedem Handy im Browser — ideal für Wochenendtrips und Urlaube.' },
-      { question: 'Gibt es ein Abo bei YesYes?', answer: 'Nein — der Vollzugang ist eine einmalige Zahlung ohne laufende Abo-Falle.' },
+      { question: 'Ist YesYes kostenlos?', answer: 'Ja — das komplette Spiel mit allen Stufen und Decks ist kostenlos, ohne Abo und ohne Zahlung.' },
     ],
     relatedSlugs: [
       'spiele-fuer-paare-zuhause',
@@ -279,7 +279,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { question: '¿Cuánto tiempo se necesita para preparar esta cita en casa?', answer: 'Con 20 minutos basta: luz cálida, cena sencilla, música y abrir una sala privada en YesYes.' },
       { question: '¿Funciona tanto para parejas nuevas como estables?', answer: 'Sí, los niveles iniciales son muy delicados para parejas recientes y los superiores renuevan la chispa en relaciones largas.' },
       { question: '¿Qué hacemos si vivimos a distancia?', answer: 'Podéis seguir el mismo guion por videollamada usando nuestras cartas para parejas a distancia.' },
-      { question: '¿Tiene suscripción mensual YesYes?', answer: 'No, el pase completo es un pago único sin cargos recurrentes.' },
+      { question: '¿Es gratis YesYes?', answer: 'Sí, el juego completo con todos los niveles y barajas es gratis, sin suscripciones ni pagos.' },
     ],
     relatedSlugs: [
       'juegos-para-parejas-en-casa',
@@ -422,7 +422,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     faqs: [
       { question: 'Combien de temps faut-il pour préparer cette soirée romantique ?', answer: 'Vingt minutes suffisent : lumière tamisée, dîner simple, musique et votre salle YesYes prête en un clic.' },
       { question: 'Est-ce adapté à la Saint-Valentin ou à un anniversaire ?', answer: 'Oui, ce scénario en 4 actes fonctionne merveilleusement bien pour un anniversaire, la Saint-Valentin ou un simple vendredi soir.' },
-      { question: 'Y a-t-il un abonnement caché sur YesYes ?', answer: 'Non, l’accès complet se débloque en un paiement unique, sans abonnement.' },
+      { question: 'YesYes est-il gratuit ?', answer: 'Oui, le jeu complet avec tous les niveaux et decks est gratuit, sans abonnement ni paiement.' },
       { question: 'Peut-on y jouer à l’hôtel ou en week-end ?', answer: 'Bien sûr — aucun matériel n’est nécessaire à part vos deux téléphones.' },
     ],
     relatedSlugs: [
@@ -496,7 +496,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
       { question: 'Jak zaproponować grę dla par, żeby nie było niezręcznie?', answer: 'Zaproponuj to lekko: „Sprawdźmy w dwie minuty, na jakie karty oboje powiemy tak”. Ponieważ „nie” pozostają ukryte, nie ma żadnej presji.' },
       { question: 'Czy trzeba instalować aplikację na telefon?', answer: 'Nie, YesYes działa bezpośrednio w przeglądarce na obu telefonach — wystarczy link albo kod QR.' },
       { question: 'Czy gra sprawdzi się w długim związku?', answer: 'Tak! Pary z wieloletnim stażem często odkrywają wspólne pragnienia, o które wcześniej nigdy nie zapytały wprost.' },
-      { question: 'Ile kosztuje pełna wersja w Polsce?', answer: 'Karnet Wieczór kosztuje 19 zł, a dostęp na zawsze 39 zł — jednorazowo, bez subskrypcji.' },
+      { question: 'Czy YesYes jest darmowy?', answer: 'Tak, cała gra ze wszystkimi poziomami i taliami jest bezpłatna — bez abonamentu i bez opłat.' },
     ],
     relatedSlugs: [
       'pomysly-na-romantyczny-wieczor-we-dwoje',
@@ -566,7 +566,7 @@ export const PSEO_GUIDES_INTL: PseoGuide[] = [
     faqs: [
       { question: 'Ile czasu zajmuje przygotowanie takiego wieczoru?', answer: 'Wystarczy 20 minut: nastrojowe światło, prosta kolacja, muzyka i pokój YesYes gotowy w przeglądarce.' },
       { question: 'Czy ten plan sprawdzi się na rocznicę lub Walentynki?', answer: 'Znakomicie — scenariusz w 4 krokach pasuje zarówno na rocznicę i 14 lutego, jak i na zwykły piątek.' },
-      { question: 'Czy YesYes ma ukryty abonament?', answer: 'Nie, pełna talia to jednorazowy zakup (19 zł lub 39 zł) bez odnawialnych opłat.' },
+      { question: 'Czy YesYes ma ukryty abonament?', answer: 'Nie, cała gra jest bezpłatna — bez abonamentu i bez żadnych opłat.' },
       { question: 'Czy można zagrać w hotelu podczas weekendowego wyjazdu?', answer: 'Tak, wystarczą dwa telefony z dostępem do internetu.' },
     ],
     relatedSlugs: [
