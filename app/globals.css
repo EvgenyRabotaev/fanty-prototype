@@ -342,3 +342,28 @@ body.inroom main{padding-bottom:64px}
 @media(max-width:380px){.lang{padding:8px 11px}.lang-menu{min-width:180px}}
 /* keep the open language menu above the compact cookie pill (mobile, z-index 65) */
 .top:has(.langdrop.open){z-index:80}
+
+/* T-38 polish: logo wordmark, full-viewport desktop hero, mobile CTA row */
+.logo .y1,.logo .y2{display:inline-block;padding:0 .1em;margin:0 -.1em;overflow:visible}
+@media(min-width:980px){
+  #v-home .hero{min-height:calc(100vh - 73px);min-height:calc(100dvh - 73px);align-items:center;padding-top:clamp(8px,2vh,28px);padding-bottom:clamp(12px,3vh,40px)}
+  #v-home .eyebrow{margin-bottom:clamp(8px,1.8vh,18px)}
+  #v-home .hero h1{font-size:clamp(44px,min(6.4vw,7.6vh),76px);margin-bottom:clamp(10px,2.2vh,22px)}
+  #v-home .hero .lead{font-size:clamp(15px,min(1.6vw,2.1vh),19px)}
+  #v-home .hero .cta{margin-top:clamp(14px,2.8vh,28px)}
+  #v-home .hero .btn.big{padding:clamp(12px,1.8vh,17px) clamp(24px,2.4vw,32px);font-size:clamp(16px,1.9vh,18px)}
+  #v-home .hsteps{margin-top:clamp(16px,3.6vh,44px);gap:clamp(10px,1.2vw,14px)}
+  #v-home .hsteps li{padding:clamp(11px,1.7vh,16px) clamp(12px,1.3vw,18px)}
+  #v-home .hero-visual{height:clamp(440px,calc(100vh - 130px),600px);height:clamp(440px,calc(100dvh - 130px),600px)}
+}
+@media(max-width:620px){
+  .hero .cta{flex-wrap:nowrap;gap:10px}
+  .hero .cta .btn.big{white-space:nowrap;padding:14px 18px;font-size:15px;flex:0 1 auto}
+}
+@media(max-width:380px){
+  .hero .cta{gap:8px}
+  .hero .cta .btn.big{padding:13px 14px;font-size:14px}
+}
+@media(min-width:641px){
+  body:has(#v-home.view.active) .yy-cookie-reopen{left:auto;right:16px}
+}
