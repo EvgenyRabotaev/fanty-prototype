@@ -411,3 +411,13 @@ body.tg-miniapp main{padding-top:6px}
 .yy-pill{display:inline-block;margin:14px auto 6px;padding:8px 16px;border-radius:999px;background:rgba(232,169,154,.14);border:1px solid rgba(232,169,154,.35);color:#f3d9cf;font-weight:600}
 .yy-resume-cta{display:flex;flex-direction:column;gap:12px;margin-top:18px}
 .yy-resume-cta .btn{width:100%}
+
+/* hero: Telegram pill under the two CTA buttons, same width as their row */
+.hero-ctas{display:inline-flex;flex-direction:column;align-items:stretch;max-width:100%}
+.hero-ctas .tgbtn{width:100%;margin-top:12px;color:var(--text)}
+.hero-ctas .tgbtn .tgico{flex:none;opacity:.92}
+.hero-ctas .tgbtn:hover .tgico{opacity:1}
+body.tg-miniapp .hero-ctas .tgbtn{display:none!important}
+@media(max-width:620px){.hero-ctas .tgbtn{margin-top:10px}}
+@media(max-width:620px){.hero-ctas .tgbtn.btn.big{padding:14px 18px;font-size:15px}}
+@media(max-width:380px){.hero-ctas .tgbtn.btn.big{padding:13px 14px;font-size:14px}}
