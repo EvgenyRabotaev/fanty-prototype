@@ -481,3 +481,48 @@ body.tg-miniapp .hero-ctas .tgbtn{display:none!important}
 .duonote{margin:16px 0 0;font-size:14px}
 #v-levels .setupcta .btn{min-width:260px}
 @media(max-width:620px){.modechip{flex:1 1 auto;justify-content:center}#v-levels .setupcta .btn{width:100%}}
+
+/* ---------- Level range slider (От / До) ---------- */
+.lvlrange{margin:18px 0 6px;max-width:640px}
+.lvlrange-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.lvlrange-head .lenlab{margin-bottom:0;flex:none}
+.lvlrange-badge{font-size:13.5px;font-weight:600;color:#f6d2bd;text-align:right;white-space:nowrap;padding:3px 10px;border-radius:999px;background:rgba(240,169,154,.1);border:1px solid rgba(240,169,154,.22)}
+.lvlrange-track{position:relative;height:46px;margin:0 16px;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lvlrange-rail{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:99px;background:rgba(255,255,255,.09);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.lvlrange-fill{position:absolute;top:50%;height:6px;margin-top:-3px;border-radius:99px;background:linear-gradient(90deg,#e8a99a,#ff8fb0 55%,#d4af37);box-shadow:0 0 14px rgba(255,92,138,.45);transition:left .18s ease,width .18s ease}
+.lvlrange.same .lvlrange-fill{width:0!important}
+.lvlrange-node{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#2a1a2a;border:2px solid rgba(255,255,255,.22);transition:background .18s,border-color .18s,box-shadow .18s}
+.lvlrange-node.in{background:#f3c3b4;border-color:#f6d2bd}
+.lvlrange.same .lvlrange-node.in{box-shadow:0 0 0 6px rgba(255,143,176,.16),0 0 18px rgba(255,143,176,.55)}
+.lvlrange-node.locked{background:#1a1018;border-style:dashed}
+.lvlrange-h{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:radial-gradient(circle at 35% 30%,#fff6f1 0%,#f4b8aa 42%,#d9638a 100%);box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 0 1px rgba(255,92,138,.25);touch-action:none;cursor:grab;transition:left .18s ease,transform .15s ease,margin-left .18s ease;-webkit-tap-highlight-color:transparent}
+.lvlrange-h::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+.lvlrange-h:focus-visible{outline:2px solid #f6d2bd;outline-offset:4px}
+.lvlrange.dragging .lvlrange-h,.lvlrange.dragging .lvlrange-fill{transition:none}
+.lvlrange.dragging .lvlrange-h{cursor:grabbing}
+.lvlrange-max{z-index:2}
+.lvlrange.same .lvlrange-min{margin-left:-19px}
+.lvlrange.same .lvlrange-max{margin-left:-9px}
+.lvlrange-labels{position:relative;height:30px;margin:0 16px}
+.lvlrange-lab{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:6px 8px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.lvlrange-lab.in{color:var(--text)}
+.lvlrange-lab.edge{color:#f6d2bd;font-weight:600}
+.lvlrange-lab[aria-pressed="true"]{background:rgba(240,169,154,.14)}
+.lvlrange-lab[disabled]{cursor:default}
+.lvlrange-foot{display:flex;justify-content:center;min-height:0}
+.lvlrange-all{background:none;border:0;padding:4px 8px;font:inherit;font-size:13px;color:#f0a99a;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lvlrange-all[hidden]{display:none}
+.lvlrange.ro .lvlrange-track,.lvlrange.ro .lvlrange-h{cursor:default}
+.lvlrange.ro .lvlrange-h{opacity:.85}
+#v-room .lvlrange{max-width:none}
+@media(max-width:420px){.lvlrange-badge{font-size:12px;padding:3px 7px;letter-spacing:-.01em}.lvlrange-head .lenlab{font-size:12px;letter-spacing:.04em}.lvlrange-head{gap:6px}}
+/* names on the setup screen (one phone only) */
+#v-levels .setupnames{display:block;max-width:520px;margin:16px 0 4px}
+#v-levels .setupnames[hidden]{display:none}
+#v-levels .setupnames .lenlab small{text-transform:none;letter-spacing:0;opacity:.75}
+#v-levels .namerow{display:flex;gap:8px}
+#v-levels .namerow input{flex:1 1 0;min-width:0;background:var(--glass);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 12px;color:var(--text);font:inherit;font-size:15px}
+#v-levels .namerow input:focus{outline:none;border-color:rgba(240,169,154,.55)}
+#homeLevels .hl{cursor:pointer}
+@media(max-width:340px){#v-levels .namerow{flex-direction:column}}
+@media(max-width:360px){.lvlrange-badge{font-size:11.5px;padding:3px 6px}.lvlrange-head .lenlab{font-size:11.5px}}

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { buildSessionDeck, THEMES, themeOf, freeCards, LEVELS } from '../lib/deck-builder.js';
+import { buildSessionDeck, THEMES, themeOf, freeCards, LEVELS, levelRange } from '../lib/deck-builder.js';
 
 const deck = JSON.parse(fs.readFileSync(new URL('../data/deck.json', import.meta.url), 'utf8'));
 const cards = deck.cards;
@@ -135,6 +135,60 @@ for (let k = 0; k < 2000; k++) {
 }
 ok(bad === 0, 'stress failures ' + bad);
 console.log('stress layer histogram', layerHist);
+
+
+// ---------- level range [min, max] ----------
+ok(JSON.stringify(levelRange(null)) === '[0,2]', 'default range [0,2]');
+ok(JSON.stringify(levelRange({ mode: 'ceiling', lvl: 1 })) === '[0,1]', 'old ceiling 1 -> [0,1]');
+ok(JSON.stringify(levelRange({ mode: 'single', lvl: 2 })) === '[2,2]', 'old single 2 -> [2,2]');
+ok(JSON.stringify(levelRange({ minLevel: 1, maxLevel: 2 })) === '[1,2]', 'minLevel/maxLevel form');
+ok(JSON.stringify(levelRange({ min: 2, max: 1 })) === '[1,2]', 'reversed range normalized');
+ok(JSON.stringify(levelRange({ min: -3, max: 9 })) === '[0,2]', 'range clamped');
+const ranges = [[0, 0], [1, 1], [2, 2], [1, 2], [0, 1], [0, 2]];
+const inRange = (d, lo, hi) => d.cards.every(c => { const li = LEVELS.indexOf(c.level); return li >= lo && li <= hi; });
+const nonDec = d => { const s = d.cards.map(c => LEVELS.indexOf(c.level)); for (let i = 1; i < s.length; i++) if (s[i] < s[i - 1]) return false; return true; };
+for (const [lo, hi] of ranges) for (const len of [12, 20, 30]) {
+  const sel = { min: lo, max: hi };
+  const d = buildSessionDeck({ cards, len, sel, answers: null });
+  const label = 'range [' + lo + ',' + hi + '] skip ' + len;
+  checkDeck(d, len, label);
+  ok(inRange(d, lo, hi), label + ' stays in range: ' + seq(d.cards));
+  ok(nonDec(d), label + ' progressive: ' + seq(d.cards));
+  ok(LEVELS.indexOf(d.cards[0].level) === lo, label + ' starts at min level');
+  if (lo === hi) ok(d.cards.every(c => LEVELS.indexOf(c.level) === lo), label + ' single level only');
+  else ok(d.cards.some(c => LEVELS.indexOf(c.level) === hi), label + ' reaches max level');
+  if (lo < hi) console.log(label, seq(d.cards));
+  // survey scenarios inside the range
+  const surveySets = [
+    ['all want', [fill('want'), fill('want')]],
+    ['want+maybe', [fill('want'), fill('maybe')]],
+    ['few matches', [(() => { const a = fill('no'); a[2] = 'want'; a[6] = 'maybe'; return a; })(), (() => { const b = fill('no'); b[2] = 'maybe'; return b; })()]],
+    ['zero matches', [fill('no'), fill('no')]],
+    ['almost all vetoed', [(() => { const a = fill('no'); a[5] = 'want'; return a; })(), fill('no')]],
+  ];
+  for (const [nm, ans] of surveySets) {
+    const ds = buildSessionDeck({ cards, len, sel, answers: ans });
+    const l2 = label.replace('skip', 'survey ' + nm);
+    checkDeck(ds, len, l2);
+    ok(inRange(ds, lo, hi), l2 + ' stays in range (layer ' + ds.layer + '): ' + seq(ds.cards));
+    if (nm === 'zero matches') ok(ds.layer === 4, l2 + ' -> layer 4');
+    if (nm === 'zero matches' && lo > 0) ok(ds.cards.every(c => c.level !== 'nezhno'), l2 + ' fallback does not pull Нежно');
+    if (lo === hi) ok(ds.cards.every(c => LEVELS.indexOf(c.level) === lo), l2 + ' single level only');
+  }
+}
+// range stress with survey: never leaves the range, never dead-ends
+{
+  let badR = 0;
+  for (let k = 0; k < 1500; k++) {
+    const r = () => ['want', 'maybe', 'no'][Math.floor(Math.random() * 3)];
+    const a = THEMES.map(r), b = THEMES.map(r);
+    const [lo, hi] = ranges[k % ranges.length], len = [12, 20, 30][k % 3];
+    const d = buildSessionDeck({ cards, len, sel: k % 2 ? { min: lo, max: hi } : { minLevel: lo, maxLevel: hi }, answers: k % 7 === 0 ? null : [a, b] });
+    if (d.cards.length !== len || new Set(d.cards.map(c => c.id)).size !== len) badR++;
+    if (!inRange(d, lo, hi)) badR++;
+  }
+  ok(badR === 0, 'range stress failures ' + badR);
+}
 
 console.log(fails ? 'FAILED ' + fails + ' of ' + checks : 'ALL OK (' + checks + ' checks)');
 process.exit(fails ? 1 : 0);
