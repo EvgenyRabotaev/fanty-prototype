@@ -385,3 +385,16 @@ body.inroom main{padding-bottom:64px}
 #examples .pcard.ex{flex:none;margin-right:0;min-height:0;transform:none!important;filter:none!important}
 #examples + .dots{display:none}
 }
+
+/* ---------- Stage 1: quick setup (length + ceiling), theme survey, deck note ---------- */
+#v-levels .lenpick,#v-levels .ceilpick{max-width:640px}
+.ceilpick{margin:18px 0 6px}
+.ceilchip{padding:9px 16px}
+.ceilchip.on{border-color:var(--acc,#e8a99a);background:color-mix(in srgb,var(--acc,#e8a99a) 80%,#fff 5%);color:#1a0610;font-weight:600}
+.ceilchip[disabled]{opacity:.55;cursor:default}.ceilchip.on[disabled]{opacity:1}
+.setupcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sq-hint{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.svpass{margin:0 0 12px}
+.decknote{max-width:560px;margin:10px auto 0;padding:10px 16px;border-radius:14px;font-size:14px;line-height:1.45;text-align:center;color:#f3d9cf;background:rgba(232,169,154,.12);border:1px solid rgba(232,169,154,.3)}
+.decknote[hidden]{display:none}
+@media(max-width:620px){.setupcta{flex-direction:column}.setupcta .btn{width:100%}.lenchip,.ceilchip{flex:1 1 auto;justify-content:center}}
