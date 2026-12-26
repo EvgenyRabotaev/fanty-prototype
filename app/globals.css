@@ -398,3 +398,16 @@ body.inroom main{padding-bottom:64px}
 .decknote{max-width:560px;margin:10px auto 0;padding:10px 16px;border-radius:14px;font-size:14px;line-height:1.45;text-align:center;color:#f3d9cf;background:rgba(232,169,154,.12);border:1px solid rgba(232,169,154,.3)}
 .decknote[hidden]{display:none}
 @media(max-width:620px){.setupcta{flex-direction:column}.setupcta .btn{width:100%}.lenchip,.ceilchip{flex:1 1 auto;justify-content:center}}
+
+/* ---------- Telegram Mini App ---------- */
+html.tg-miniapp-root,body.tg-miniapp{background:#0c0811}
+body.tg-miniapp{min-height:var(--tg-viewport-stable-height,100vh);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.tg-miniapp .foot,body.tg-miniapp .yy-cookie-banner,body.tg-miniapp .yy-cookie-reopen{display:none!important}
+body.tg-miniapp .top{position:relative}
+body.tg-miniapp main{padding-top:6px}
+.rtg-invite{width:100%;margin:0 0 14px}
+.yy-resume{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(12,8,17,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.yy-resume-card{text-align:center;width:100%}
+.yy-pill{display:inline-block;margin:14px auto 6px;padding:8px 16px;border-radius:999px;background:rgba(232,169,154,.14);border:1px solid rgba(232,169,154,.35);color:#f3d9cf;font-weight:600}
+.yy-resume-cta{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.yy-resume-cta .btn{width:100%}
