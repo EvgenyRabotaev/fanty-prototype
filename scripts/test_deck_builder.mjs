@@ -1,5 +1,6 @@
 import fs from 'node:fs';
-import { buildSessionDeck, THEMES, themeOf, freeCards, LEVELS, levelRange } from '../lib/deck-builder.js';
+import { buildSessionDeck, THEMES, themeOf, freeCards, LEVELS, levelRange, levelSet } from '../lib/deck-builder.js';
+import { levelsSummary, normLevels } from '../lib/level-range.js';
 
 const deck = JSON.parse(fs.readFileSync(new URL('../data/deck.json', import.meta.url), 'utf8'));
 const cards = deck.cards;
@@ -188,6 +189,79 @@ for (const [lo, hi] of ranges) for (const len of [12, 20, 30]) {
     if (!inRange(d, lo, hi)) badR++;
   }
   ok(badR === 0, 'range stress failures ' + badR);
+}
+
+
+// ---------- level checkboxes: arbitrary subsets { levels: [...] } ----------
+const J = x => JSON.stringify(x);
+ok(J(levelSet(null)) === '[0,1,2]', 'default set [0,1,2]');
+ok(J(levelSet({ levels: [2] })) === '[2]', 'set [2]');
+ok(J(levelSet({ levels: [2, 0] })) === '[0,2]', 'set [2,0] sorted -> [0,2]');
+ok(J(levelSet({ levels: [1, 1, 2] })) === '[1,2]', 'set duplicates removed');
+ok(J(levelSet({ levels: [] })) === '[0,1,2]', 'empty set -> default all');
+ok(J(levelSet({ levels: [7, -1] })) === '[0,1,2]', 'invalid set -> default all');
+ok(J(levelSet({ min: 1, max: 2 })) === '[1,2]', 'old {min,max} 1..2 -> [1,2]');
+ok(J(levelSet({ minLevel: 0, maxLevel: 1 })) === '[0,1]', 'old minLevel/maxLevel 0..1 -> [0,1]');
+ok(J(levelSet({ lo: 1, hi: 2 })) === '[1,2]', 'old room lo/hi 1..2 -> [1,2]');
+ok(J(levelSet({ mode: 'single', lvl: 2 })) === '[2]', 'old single 2 -> [2]');
+ok(J(levelSet({ mode: 'ceiling', lvl: 1 })) === '[0,1]', 'old ceiling 1 -> [0,1]');
+ok(J(levelSet({ levels: [0, 2], min: 0, max: 2 })) === '[0,2]', 'levels wins over min/max');
+const LVN = [{ ru: 'Нежно', en: 'Gentle' }, { ru: 'Тепло', en: 'Warm' }, { ru: 'Смело', en: 'Bold' }];
+ok(levelsSummary(LVN, [0, 1, 2]) === 'Все уровни по нарастающей', 'summary all');
+ok(levelsSummary(LVN, [2]) === 'Только «Смело»', 'summary only Smelo');
+ok(levelsSummary(LVN, [1, 2]) === 'Тепло и Смело, по нарастающей', 'summary Teplo + Smelo');
+ok(levelsSummary(LVN, [0, 2]) === 'Нежно и Смело, по нарастающей', 'summary Nezhno + Smelo');
+ok(levelsSummary(LVN, [0, 1]) === 'Нежно и Тепло, по нарастающей', 'summary Nezhno + Teplo');
+ok(J(normLevels(LVN.concat([{ ru: 'Горячо', locked: true }]), [0, 3])) === '[0]', 'locked level ignored in selection');
+ok(![levelsSummary(LVN, [0, 1, 2]), levelsSummary(LVN, [1, 2])].some(x => x.includes('\u2014')), 'summary has no em-dash');
+const subsets = [[0], [1], [2], [0, 1], [1, 2], [0, 2], [0, 1, 2]];
+const inSet = (d, set) => d.cards.every(c => set.includes(LEVELS.indexOf(c.level)));
+for (const set of subsets) for (const len of [12, 20, 30]) {
+  const sel = { levels: set, min: set[0], max: set[set.length - 1] };
+  const d = buildSessionDeck({ cards, len, sel, answers: null });
+  const label = 'set [' + set + '] skip ' + len;
+  checkDeck(d, len, label);
+  ok(inSet(d, set), label + ' stays in chosen levels: ' + seq(d.cards));
+  ok(nonDec(d), label + ' ascending by level: ' + seq(d.cards));
+  ok(LEVELS.indexOf(d.cards[0].level) === set[0], label + ' starts at lowest chosen level');
+  ok(J(d.levels) === J(set), label + ' reports chosen levels');
+  if (set.length === 1) ok(d.cards.every(c => LEVELS.indexOf(c.level) === set[0]), label + ' single level only');
+  else for (const lv of set) ok(d.cards.some(c => LEVELS.indexOf(c.level) === lv), label + ' uses level ' + lv + ': ' + seq(d.cards));
+  if (set.length > 1 && len === 20) console.log(label, seq(d.cards));
+  const surveySets2 = [
+    ['all want', [fill('want'), fill('want')]],
+    ['want+maybe', [fill('want'), fill('maybe')]],
+    ['few matches', [(() => { const a = fill('no'); a[2] = 'want'; a[6] = 'maybe'; return a; })(), (() => { const b = fill('no'); b[2] = 'maybe'; return b; })()]],
+    ['zero matches', [fill('no'), fill('no')]],
+    ['almost all vetoed', [(() => { const a = fill('no'); a[5] = 'want'; return a; })(), fill('no')]],
+  ];
+  for (const [nm, ans] of surveySets2) {
+    const ds = buildSessionDeck({ cards, len, sel, answers: ans });
+    const l2 = label.replace('skip', 'survey ' + nm);
+    checkDeck(ds, len, l2);
+    ok(inSet(ds, set), l2 + ' stays in chosen levels (layer ' + ds.layer + '): ' + seq(ds.cards));
+    if (nm === 'zero matches') ok(ds.layer === 4, l2 + ' -> layer 4');
+    if (nm === 'zero matches') ok(ds.cards.every(c => LEVELS.indexOf(c.level) === set[0]), l2 + ' fallback uses softest chosen level');
+    if (set.length === 1) ok(ds.cards.every(c => LEVELS.indexOf(c.level) === set[0]), l2 + ' single level only');
+  }
+}
+// non-adjacent [0, 2] never contains Teplo
+for (const len of [12, 20, 30]) {
+  const d = buildSessionDeck({ cards, len, sel: { levels: [0, 2] }, answers: null });
+  ok(!d.cards.some(c => c.level === 'teplo'), 'set [0,2] has no Teplo cards, len ' + len);
+}
+// subset stress with survey
+{
+  let badS = 0;
+  for (let k = 0; k < 1500; k++) {
+    const r = () => ['want', 'maybe', 'no'][Math.floor(Math.random() * 3)];
+    const a = THEMES.map(r), b = THEMES.map(r);
+    const set = subsets[k % subsets.length], len = [12, 20, 30][k % 3];
+    const d = buildSessionDeck({ cards, len, sel: { levels: set }, answers: k % 7 === 0 ? null : [a, b] });
+    if (d.cards.length !== len || new Set(d.cards.map(c => c.id)).size !== len) badS++;
+    if (!inSet(d, set)) badS++;
+  }
+  ok(badS === 0, 'subset stress failures ' + badS);
 }
 
 console.log(fails ? 'FAILED ' + fails + ' of ' + checks : 'ALL OK (' + checks + ' checks)');

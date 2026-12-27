@@ -483,37 +483,48 @@ body.tg-miniapp .hero-ctas .tgbtn{display:none!important}
 @media(max-width:620px){.modechip{flex:1 1 auto;justify-content:center}#v-levels .setupcta .btn{width:100%}}
 
 /* ---------- Level range: segmented bar (Нежно · Тепло · Смело) ---------- */
-.lvlrange{margin:18px 0 6px;max-width:640px}
-.lvlrange-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:8px;min-height:26px}
-.lvlrange-head .lenlab{margin-bottom:0;flex:none}
-.lvlrange-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;margin-left:auto}
-.lvlrange-badge{font-size:13.5px;font-weight:600;color:#f6d2bd;text-align:right;white-space:nowrap;padding:3px 10px;border-radius:999px;background:rgba(240,169,154,.1);border:1px solid rgba(240,169,154,.22)}
-.lvlrange-foot{display:flex;justify-content:flex-end;margin-top:6px}
-.lvlrange-foot:not(:has(.lvlrange-all:not([hidden]))){display:none}
-.lvlrange-all{flex:none;background:none;border:0;padding:2px 2px;font:inherit;font-size:12.5px;color:#f0a99a;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
-.lvlrange-all[hidden]{display:none}
-.lvlrange-bar{position:relative;display:flex;padding:4px;border-radius:18px;border:1px solid var(--line);background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
-.lvlrange-hl{position:absolute;top:4px;bottom:4px;left:calc(4px + (100% - 8px) * var(--lo,0) / var(--n,3));width:calc((100% - 8px) * (var(--hi,2) - var(--lo,0) + 1) / var(--n,3));border-radius:14px;background:linear-gradient(100deg,#f6c9b6 0%,#f0a99a 45%,#ff9fba 100%);box-shadow:0 4px 18px rgba(255,122,160,.38),inset 0 1px 0 rgba(255,255,255,.45);transition:left .24s cubic-bezier(.2,.8,.2,1),width .24s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.lvlrange.dragging .lvlrange-hl{transition:left .12s ease,width .12s ease}
-.lvlrange-seg{position:relative;z-index:1;flex:1 1 0;min-width:0;height:50px;margin:0;padding:0 6px;border:0;border-radius:14px;background:none;font:inherit;font-size:16px;font-weight:600;letter-spacing:.01em;color:rgba(247,238,240,.72);white-space:nowrap;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:color .2s ease}
-.lvlrange-seg.in{color:#2a0f24}
-.lvlrange-seg:not(.in):not([disabled]):hover{color:var(--text)}
-.lvlrange-seg:focus-visible{outline:2px solid #f6d2bd;outline-offset:-3px}
-.lvlrange-seg[disabled]{cursor:default}
-.lvlrange-seg.locked{color:rgba(247,238,240,.38)}
-.lvlrange-name{display:inline-flex;align-items:center;gap:5px;pointer-events:none}
-.lvlrange-lock{flex:none;opacity:.9}
-.lvlrange-tip{margin:8px 2px 0;font-size:12.5px;white-space:nowrap;line-height:1.35;color:var(--muted);opacity:.85}
-.lvlrange.ro .lvlrange-bar,.lvlrange.ro .lvlrange-seg{cursor:default}
-#v-room .lvlrange{max-width:none}
-@media(max-width:420px){.lvlrange-badge{font-size:12px;padding:3px 7px;letter-spacing:-.01em}.lvlrange-head .lenlab{font-size:12px;letter-spacing:.04em}.lvlrange-head{gap:6px}.lvlrange-seg{font-size:15px;height:48px}.lvlrange-tip{font-size:11.5px;letter-spacing:-.005em}}
-/* end screen: share with friends */
+/* level checkboxes on the setup screen and in the two-phone room */
+.lvlchecks{margin:18px 0 6px;max-width:640px}
+.lvlchecks-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px;min-height:20px}
+.lvlchecks-head .lenlab{margin-bottom:0}
+.lvlchecks-row{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.lvlcheck{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:78px;margin:0;padding:12px 6px 11px;border-radius:18px;border:1px solid var(--line);background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);font:inherit;color:rgba(247,238,240,.6);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .12s ease}
+.lvlcheck:not(:disabled):active{transform:scale(.97)}
+.lvlcheck:not(.on):not(:disabled):hover{border-color:rgba(240,169,154,.35);color:var(--text)}
+.lvlcheck:focus-visible{outline:2px solid #f6d2bd;outline-offset:2px}
+.lvlcheck-box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(255,255,255,.38);display:grid;place-items:center;color:transparent;background:rgba(255,255,255,.03);transition:background .2s ease,border-color .2s ease,color .2s ease}
+.lvlcheck-tick{display:block;opacity:0;transform:scale(.6);transition:opacity .18s ease,transform .18s ease}
+.lvlcheck-name{font-size:16px;font-weight:600;letter-spacing:.01em;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lvlcheck.on{color:#2a0f24;border-color:rgba(255,214,196,.75);background:linear-gradient(135deg,#f6c9b6 0%,#f0a99a 48%,#ff9fba 100%);box-shadow:0 6px 20px rgba(255,122,160,.32),inset 0 1px 0 rgba(255,255,255,.45)}
+.lvlcheck.on .lvlcheck-box{background:rgba(42,15,36,.88);border-color:rgba(42,15,36,.88);color:#ffe3d6}
+.lvlcheck.on .lvlcheck-tick{opacity:1;transform:scale(1)}
+.lvlcheck.keep{animation:lvlkeep .32s ease}
+@keyframes lvlkeep{0%,100%{transform:none}30%{transform:translateX(-3px)}65%{transform:translateX(3px)}}
+.lvlcheck.locked{color:rgba(247,238,240,.38);border-style:dashed;cursor:default}
+.lvlcheck.locked .lvlcheck-box{border-color:rgba(255,255,255,.18);color:rgba(247,238,240,.45)}
+.lvlcheck-lock{display:block}
+.lvlcheck:disabled{cursor:default}
+.lvlchecks.ro .lvlcheck:disabled:not(.locked){opacity:1}
+.lvlchecks.ro .lvlcheck:not(.on){background:rgba(255,255,255,.025)}
+.lvlchecks-sum{margin:10px 2px 0;font-size:14.5px;font-weight:600;line-height:1.35;color:#f6d2bd}
+.lvlchecks-tip{margin:3px 2px 0;font-size:12.5px;line-height:1.35;color:var(--muted);opacity:.85}
+#v-room .lvlchecks{max-width:none}
+#lvHint[hidden]{display:none}
+@media(max-width:420px){.lvlchecks-row{gap:7px}.lvlcheck{min-height:74px;padding:11px 4px 10px;border-radius:16px}.lvlcheck-name{font-size:15px}.lvlchecks-sum{font-size:14px}.lvlchecks-tip{font-size:12px}}
+@media(max-width:340px){.lvlchecks-row{gap:6px}.lvlcheck-name{font-size:14px}.lvlcheck-box{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.lvlcheck,.lvlcheck-tick{transition:none}.lvlcheck.keep{animation:none}}
+/* end screen: share with friends (wrapper sizes to the row of two buttons above, like the hero Telegram pill) */
+#v-end .end-ctas{display:inline-flex;flex-direction:column;align-items:stretch;max-width:100%;vertical-align:top}
+#v-end .end-ctas .endshare .sharebtn{width:100%}
+#v-end .end-ctas > .cta{flex-wrap:nowrap}
+#v-end .end-ctas > .cta .btn{white-space:nowrap}
+#v-end .end-ctas > .cta > .btn{flex:1 0 auto}
+@media(max-width:340px){#v-end .end-ctas > .cta{gap:8px}#v-end .end-ctas > .cta .btn{padding-left:14px;padding-right:14px;font-size:15px}}
 #v-end .endshare{margin-top:12px}
 #v-end .sharebtn{color:var(--text);border-color:rgba(255,179,161,.28);background:linear-gradient(120deg,rgba(255,179,161,.10),rgba(255,92,138,.10) 55%,rgba(155,123,255,.10)),var(--glass);max-width:100%}
 #v-end .sharebtn:hover{border-color:rgba(255,179,161,.45)}
 #v-end .sharebtn .tgico{flex:none;opacity:.92;color:#ffb3a1}
 #v-end .sharebtn span{white-space:nowrap}
-@media(max-width:420px){#v-end .endshare .sharebtn{width:100%}}
 @media(max-width:340px){#v-end .sharebtn{padding:12px 16px;font-size:15px}}
 /* names on the setup screen (one phone only) */
 #v-levels .setupnames{display:block;max-width:520px;margin:16px 0 4px}
