@@ -28,7 +28,7 @@ body.scrolled .top{background:rgba(13,6,16,.72);backdrop-filter:blur(18px);-webk
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;padding:6px 14px 6px 12px;border:1px solid var(--line);background:var(--glass);border-radius:999px}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
-.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:640px}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:none}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{border:0;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,box-shadow .2s,background .2s;font-family:inherit}
 .btn.primary{background:linear-gradient(120deg,#ffb3a1,#ff5c8a 55%,#c2185b);color:#1a0610;box-shadow:0 10px 30px -8px rgba(255,92,138,.6)}
@@ -86,9 +86,9 @@ body.scrolled .top{background:rgba(13,6,16,.72);backdrop-filter:blur(18px);-webk
 .game-chip.live small{color:var(--rose)}.game-chip.live:hover{transform:translateY(-2px)}
 /* blocks */
 .block{padding:110px 0 10px}
-.block-head{max-width:760px;margin-bottom:40px}
+.block-head{max-width:none;margin-bottom:40px}
 .block-head.row{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:0}
-.block-head.row>div{max-width:720px}
+.block-head.row>div{max-width:none}
 .hlevels{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .hl{--acc:#e8a99a;position:relative;display:flex;flex-direction:column;padding:26px;border-radius:28px;border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--acc) 16%,transparent),rgba(255,255,255,.02) 60%);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;min-height:420px}
 .hl::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%);opacity:.6}

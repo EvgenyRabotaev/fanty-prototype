@@ -158,7 +158,7 @@ export default async function GuideArticlePage({
         {/* Mid-Article CTA */}
         <section className="ig-section" style={{ textAlign: 'center' }}>
           <h2 className="ig-section-title">{ui.ctaTitle}</h2>
-          <p className="ig-section-sub" style={{ maxWidth: 560, margin: '0 auto 18px' }}>
+          <p className="ig-section-sub" style={{ margin: '0 auto 18px' }}>
             {ui.ctaBody}
           </p>
           <a href={mainGameUrl} className="ig-btn-primary">

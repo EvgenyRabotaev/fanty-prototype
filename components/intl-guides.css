@@ -168,7 +168,7 @@ a {
 .ig-lead {
   font-size: 1.03rem;
   color: var(--ig-muted);
-  max-width: 680px;
+  max-width: none;
   margin: 0 0 22px;
 }
 
