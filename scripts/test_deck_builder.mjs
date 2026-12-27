@@ -12,7 +12,7 @@ ok(!cards.some(c => c.level === 'goryacho'), 'no goryacho in active deck');
 const free = freeCards(cards);
 const byLvl = {}; free.forEach(c => byLvl[c.level] = (byLvl[c.level] || 0) + 1);
 console.log('free classic cards by level', byLvl, 'total', free.length);
-ok(free.length === 260 && byLvl.nezhno === 100 && byLvl.teplo === 80 && byLvl.smelo === 80, 'free counts 100/80/80');
+ok(free.length === 296 && byLvl.nezhno === 100 && byLvl.teplo === 80 && byLvl.smelo === 116, 'free counts 100/80/116');
 const paid = JSON.parse(fs.readFileSync('/workspace/fanty/playbooks/paid_pack_goryacho.json', 'utf8'));
 ok(paid.cards.length === 100 && paid.cards.every(c => c.level === 'goryacho'), 'paid pack has 100 goryacho cards');
 const unmapped = free.filter(c => !themeOf(c));
