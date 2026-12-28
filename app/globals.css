@@ -1,4 +1,4 @@
-:root{--bg:#0d0610;--plum:#2a0f24;--wine:#6b1f45;--rose:#f0a99a;--pink:#ff5c8a;--violet:#8b5cf6;--gold:#f6d2bd;--text:#f7eef0;--muted:#b9a3ad;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--w:1240px;--sans:"Inter","SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+:root{--bg:#0d0610;--plum:#2a0f24;--wine:#6b1f45;--rose:#f0a99a;--pink:#ff5c8a;--violet:#8b5cf6;--gold:#f6d2bd;--text:#f7eef0;--muted:#b9a3ad;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--w:1240px;--sans:"Jost","Inter","SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
