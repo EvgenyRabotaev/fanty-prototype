@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { buildSessionDeck, THEMES, themeOf, freeCards, LEVELS, levelRange, levelSet } from '../lib/deck-builder.js';
+import { buildSessionDeck, THEMES, themeOf, freeCards, LEVELS, levelRange, levelSet, isLongCard, maxLongCards } from '../lib/deck-builder.js';
 import { levelsSummary, normLevels } from '../lib/level-range.js';
 
 const deck = JSON.parse(fs.readFileSync(new URL('../data/deck.json', import.meta.url), 'utf8'));
@@ -262,6 +262,84 @@ for (const len of [12, 20, 30]) {
     if (!inSet(d, set)) badS++;
   }
   ok(badS === 0, 'subset stress failures ' + badS);
+}
+
+
+// ---------- long / heavy cards: cap, spacing, light start ----------
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+{
+  const long = free.filter(isLongCard);
+  const byL = {};
+  long.forEach(c => byL[c.level] = (byL[c.level] || 0) + 1);
+  console.log('long cards', long.length, byL, long.map(c => c.id).join(' '));
+  ok(typeof isLongCard === 'function', 'isLongCard exported');
+  ok(long.length >= 20, 'long set is not tiny (' + long.length + ')');
+  ok(free.filter(c => c.timer_sec != null && c.timer_sec >= 300).every(isLongCard), 'every timer >= 300 is long');
+  ok(!free.some(c => c.timer_sec != null && c.timer_sec < 300 && c.timer_sec >= 60 && isLongCard(c) && !/(пять|десять|пятнадцать|полчаса|душ|ванн|ночь без слов|место на ночь|приготовь комнату|под дверью|спрячьте дома записки|через три минуты поменяйтесь)/i.test(c.text_ru)), 'short timers are not long unless the text is a long scenario');
+  const must = ['s-019', 's-021', 's-022', 's-026', 's-034', 's-036', 's-066', 's-075', 's-076', 's-079', 's-089', 'n-085'];
+  for (const id of must) {
+    const c = free.find(x => x.id === id);
+    ok(c && isLongCard(c), 'required long card ' + id);
+  }
+  const quick = ['n-001', 'n-003', 'n-015', 'n-018', 'n-023', 'n-025', 'n-093', 't-001', 't-003', 't-023'];
+  for (const id of quick) {
+    const c = free.find(x => x.id === id);
+    ok(c && !isLongCard(c), 'quick card is not long ' + id);
+  }
+  ok(maxLongCards(12) === 1 && maxLongCards(20) === 2 && maxLongCards(30) === 2, 'maxLong 1 / 2 / 2');
+
+  const cases = [
+    ['skip', null, { levels: [0, 1, 2] }],
+    ['all want', [fill('want'), fill('want')], { levels: [0, 1, 2] }],
+    ['smelo skip', null, { levels: [2] }],
+    ['smelo all want', [fill('want'), fill('want')], { levels: [2] }],
+  ];
+  let sessions = 0, over = 0, close = 0, early = 0, short = 0, sawLong = 0;
+  const hist = {};
+  for (const len of [12, 20, 30]) {
+    for (const [nm, ans, sel] of cases) {
+      for (let seed = 1; seed <= 250; seed++) {
+        const d = buildSessionDeck({ cards, len, sel, answers: ans, random: mulberry32(seed * 997 + len * 13 + nm.length) });
+        sessions++;
+        const label = nm + ' len' + len + ' seed' + seed;
+        if (d.cards.length !== len || new Set(d.cards.map(c => c.id)).size !== len) { short++; ok(false, label + ' length/duplicates'); }
+        if (sel.levels.length === 1) ok(d.cards.every(c => c.level === 'smelo'), label + ' smelo only');
+        const idx = d.cards.map((c, i) => isLongCard(c) ? i : -1).filter(i => i >= 0);
+        hist[idx.length] = (hist[idx.length] || 0) + 1;
+        if (idx.length) sawLong++;
+        if (idx.length > maxLongCards(len)) { over++; ok(false, label + ' long count ' + idx.length + ' > ' + maxLongCards(len)); }
+        for (let i = 1; i < idx.length; i++) {
+          if (idx[i] - idx[i - 1] < 5) { close++; ok(false, label + ' long cards too close ' + idx.join(',')); }
+        }
+        const nonLongExist = d.cards.some(c => !isLongCard(c));
+        if (nonLongExist && idx.some(i => i < 3)) { early++; ok(false, label + ' long card in first 3: ' + idx.join(',')); }
+      }
+    }
+  }
+  ok(over === 0, 'long cap held in ' + sessions + ' sessions, over ' + over);
+  ok(close === 0, 'long cards spaced by at least 4 others, close ' + close);
+  ok(early === 0, 'no long card in first 3 slots, early ' + early);
+  ok(short === 0, 'length preserved, short ' + short);
+  ok(sawLong > 0, 'some sessions still include a long card (' + sawLong + ')');
+  console.log('long-card sessions', sessions, 'with >=1 long', sawLong, 'count histogram', hist);
+
+  // narrow pool: almost only long cards, length must still be reached
+  const longOnly = long.slice();
+  const tiny = longOnly.concat(free.filter(c => !isLongCard(c)).slice(0, 2));
+  for (const len of [12, 20, 30]) {
+    const d = buildSessionDeck({ cards: tiny, len, sel: { levels: [0, 1, 2] }, answers: null, random: mulberry32(7) });
+    ok(d.cards.length === Math.min(len, tiny.length) || d.cards.length === len, 'narrow pool len ' + len + ' got ' + d.cards.length);
+    ok(d.cards.length === len, 'narrow pool still fills ' + len + ', got ' + d.cards.length);
+    ok(new Set(d.cards.map(c => c.id)).size === d.cards.length, 'narrow pool no duplicates len ' + len);
+  }
 }
 
 console.log(fails ? 'FAILED ' + fails + ' of ' + checks : 'ALL OK (' + checks + ' checks)');
