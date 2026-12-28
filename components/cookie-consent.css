@@ -44,7 +44,7 @@
   padding: 16px 18px 14px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
   backdrop-filter: blur(14px);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Jost', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @media (max-width: 640px) {

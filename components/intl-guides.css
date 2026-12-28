@@ -14,7 +14,7 @@
   --ig-gold: #e4b97f;
   --ig-emerald: #67c49a;
   --ig-serif: 'Cormorant Garamond', Georgia, serif;
-  --ig-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ig-sans: 'Jost', 'Inter', 'SF Pro Display', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 * {
@@ -29,6 +29,7 @@ html, body {
               var(--ig-bg);
   color: var(--ig-text);
   font-family: var(--ig-sans);
+  font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -64,8 +65,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--ig-serif);
-  font-size: 1.55rem;
+  font-family: var(--ig-sans);
+  font-size: 1.65rem;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
@@ -99,7 +100,7 @@ a {
 .ig-lang-pill {
   padding: 5px 10px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ig-muted);
@@ -119,7 +120,7 @@ a {
 .ig-guides-link {
   padding: 7px 13px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 15px;
   font-weight: 600;
   border: 1px solid var(--ig-border-strong);
   color: var(--ig-gold);
@@ -151,14 +152,15 @@ a {
   background: rgba(224, 109, 125, 0.14);
   border: 1px solid rgba(224, 109, 125, 0.32);
   color: var(--ig-accent-hi);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 600;
   margin-bottom: 14px;
 }
 
 .ig-h1 {
-  font-family: var(--ig-serif);
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-family: var(--ig-sans);
+  letter-spacing: -0.015em;
+  font-size: clamp(2.1rem, 5.2vw, 3.4rem);
   line-height: 1.1;
   font-weight: 700;
   margin: 0 0 14px;
@@ -166,7 +168,7 @@ a {
 }
 
 .ig-lead {
-  font-size: 1.03rem;
+  font-size: 1.1rem;
   color: var(--ig-muted);
   max-width: none;
   margin: 0 0 22px;
@@ -190,7 +192,7 @@ a {
   background: linear-gradient(135deg, var(--ig-accent), #b64761);
   color: #fff;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 17px;
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(224, 109, 125, 0.28);
   transition: transform 0.15s ease, filter 0.15s ease;
@@ -212,7 +214,7 @@ a {
   background: rgba(255, 255, 255, 0.04);
   color: var(--ig-text);
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 16px;
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -228,7 +230,7 @@ a {
   margin-top: 20px;
   padding-top: 16px;
   border-top: 1px solid var(--ig-border);
-  font-size: 0.84rem;
+  font-size: 15px;
   color: var(--ig-soft);
 }
 
@@ -242,8 +244,10 @@ a {
 }
 
 .ig-section-title {
-  font-family: var(--ig-serif);
-  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-family: var(--ig-sans);
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.3vw, 2.05rem);
   margin: 0 0 8px;
   line-height: 1.2;
 }
@@ -251,7 +255,7 @@ a {
 .ig-section-sub {
   color: var(--ig-muted);
   margin: 0 0 18px;
-  font-size: 0.95rem;
+  font-size: 17px;
 }
 
 /* Steps Grid */
@@ -278,18 +282,18 @@ a {
   background: rgba(228, 185, 127, 0.16);
   color: var(--ig-gold);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 14px;
   margin-bottom: 10px;
 }
 
 .ig-step-card h3 {
   margin: 0 0 6px;
-  font-size: 1rem;
+  font-size: 17px;
 }
 
 .ig-step-card p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 16px;
   color: var(--ig-muted);
 }
 
@@ -307,7 +311,7 @@ a {
   border: 1px solid var(--ig-border);
   background: rgba(255, 255, 255, 0.03);
   color: var(--ig-muted);
-  font-size: 0.83rem;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -333,7 +337,7 @@ a {
   align-items: center;
   gap: 10px;
   margin-bottom: 12px;
-  font-size: 0.8rem;
+  font-size: 14px;
   color: var(--ig-gold);
   font-weight: 600;
 }
@@ -348,7 +352,7 @@ a {
 }
 
 .ig-card-tip {
-  font-size: 0.88rem;
+  font-size: 16px;
   color: var(--ig-muted);
   margin: 0 0 18px;
   padding: 10px 12px;
@@ -369,7 +373,7 @@ a {
   background: rgba(255, 255, 255, 0.04);
   color: var(--ig-text);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 16px;
   cursor: pointer;
   transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
 }
@@ -401,7 +405,7 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 0.85rem;
+  font-size: 15px;
   color: var(--ig-muted);
 }
 
@@ -424,7 +428,7 @@ a {
   border-radius: 14px;
   background: rgba(103, 196, 154, 0.08);
   border: 1px solid rgba(103, 196, 154, 0.28);
-  font-size: 0.92rem;
+  font-size: 16px;
 }
 
 .ig-match-item.is-locked {
@@ -461,12 +465,12 @@ a {
 
 .ig-price-val {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ig-text);
 }
 
 .ig-price-lbl {
-  font-size: 0.78rem;
+  font-size: 14px;
   color: var(--ig-muted);
 }
 
@@ -484,7 +488,7 @@ a {
   border: 1px solid var(--ig-border);
   background: rgba(0, 0, 0, 0.28);
   color: var(--ig-text);
-  font-size: 0.9rem;
+  font-size: 16px;
 }
 
 .ig-status-ok {
@@ -494,14 +498,14 @@ a {
   background: rgba(103, 196, 154, 0.14);
   border: 1px solid rgba(103, 196, 154, 0.4);
   color: #b7f0d4;
-  font-size: 0.86rem;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .ig-status-err {
   margin-top: 10px;
   color: #ff9aa8;
-  font-size: 0.84rem;
+  font-size: 15px;
 }
 
 /* Guides Hub & Articles */
@@ -533,21 +537,23 @@ a {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  font-size: 0.76rem;
+  font-size: 14px;
   color: var(--ig-gold);
   font-weight: 600;
 }
 
 .ig-guide-card h3 {
   margin: 0;
-  font-family: var(--ig-serif);
-  font-size: 1.38rem;
+  font-family: var(--ig-sans);
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  font-size: 1.45rem;
   line-height: 1.22;
 }
 
 .ig-guide-card p {
   margin: 0;
-  font-size: 0.89rem;
+  font-size: 16px;
   color: var(--ig-muted);
 }
 
@@ -556,7 +562,7 @@ a {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  font-size: 0.84rem;
+  font-size: 15px;
   color: var(--ig-soft);
   margin-bottom: 16px;
 }
@@ -566,8 +572,10 @@ a {
 }
 
 .ig-article-body h2 {
-  font-family: var(--ig-serif);
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-family: var(--ig-sans);
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 3.1vw, 1.9rem);
   margin: 26px 0 10px;
   color: var(--ig-text);
 }
@@ -609,7 +617,7 @@ a {
   border: none;
   color: var(--ig-text);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 17px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -620,7 +628,7 @@ a {
 .ig-faq-a {
   padding: 0 16px 14px;
   color: var(--ig-muted);
-  font-size: 0.91rem;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -632,7 +640,7 @@ a {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.84rem;
+  font-size: 15px;
   color: var(--ig-soft);
 }
 
@@ -654,7 +662,7 @@ a {
 }
 
 /* Free release: match preview without pricing */
-.ig-freebox .ig-free-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:0.9rem;color:var(--ig-text, #f7eef0)}
+.ig-freebox .ig-free-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:16px;color:var(--ig-text, #f7eef0)}
 .ig-freebox .ig-free-list li{color:#b9f2cf}
 .ig-freebox .ig-btn-primary{display:inline-flex;justify-content:center;text-align:center}
 
@@ -669,7 +677,7 @@ a {
 @keyframes langIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .lang-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;color:var(--ig-text,#f7eef0);text-decoration:none;font-size:14px;line-height:1.2;white-space:nowrap;transition:background .15s}
 .lang-opt:hover,.lang-opt:focus-visible{background:rgba(255,255,255,.08);outline:none}
-.lang-opt .lang-code{flex:none;width:24px;font-weight:700;font-size:12.5px;letter-spacing:.04em;color:var(--ig-gold,#f0a99a)}
+.lang-opt .lang-code{flex:none;width:24px;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--ig-gold,#f0a99a)}
 .lang-opt .lang-name{flex:1}
 .lang-opt .lang-check{flex:none;opacity:0;color:var(--ig-accent-hi,#ff7aa8);font-weight:700}
 .lang-opt.is-active{background:linear-gradient(135deg,rgba(255,92,138,.22),rgba(155,123,255,.18))}
