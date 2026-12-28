@@ -535,3 +535,51 @@ body.tg-miniapp .hero-ctas .tgbtn{display:none!important}
 #v-levels .namerow input:focus{outline:none;border-color:rgba(240,169,154,.55)}
 #homeLevels .hl{cursor:pointer}
 @media(max-width:340px){#v-levels .namerow{flex-direction:column}}
+
+/* ---------- Background timers for long cards (option 2: mini-card docked under the action buttons) ---------- */
+.gbottom{display:contents}
+.timer{flex-wrap:wrap}
+.bggo{white-space:nowrap}
+.bgdock{display:grid;gap:8px;width:min(420px,100%);max-width:100%;min-width:0;margin:12px auto 0}
+#v-game .gbottom{min-width:0;max-width:100%}
+.bgdock[hidden]{display:none}
+.bgmini{min-width:0;max-width:100%;overflow:hidden;position:relative;border-radius:20px;padding:12px 14px 12px;background:linear-gradient(160deg,rgba(122,42,85,.55),rgba(58,18,48,.82) 60%,rgba(42,15,36,.9));border:1px solid rgba(240,205,180,.38);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:bgIn .28s ease-out}
+@keyframes bgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bgmain{min-width:0;cursor:pointer;border-radius:14px;outline:none}
+.bgmain:focus-visible{box-shadow:0 0 0 2px rgba(255,179,161,.7)}
+.bgtop{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.bgstat{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb3c6;white-space:nowrap}
+.bgdot{width:8px;height:8px;border-radius:50%;background:#ff5c8a;box-shadow:0 0 0 3px rgba(255,92,138,.22);flex:none}
+.bgmini.paused .bgdot{background:#f6d2bd;box-shadow:0 0 0 3px rgba(246,210,189,.2)}
+.bgmini.up .bgstat{color:var(--gold)}
+.bgmini.up .bgdot{background:var(--gold);box-shadow:0 0 0 3px rgba(246,210,189,.22)}
+.bghint{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--muted);white-space:nowrap}
+.bgchev{font-size:14px;line-height:1;color:#ffb3c6}
+.bgrow{display:flex;align-items:center;gap:12px;margin-top:2px}
+.bginfo{flex:1 1 auto;min-width:0}
+.bgtitle{margin-top:6px;font-size:18px;font-weight:600;line-height:1.25;color:#fff;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.bgfrom{font-size:13.5px;color:var(--muted);margin-top:0}
+.bgclock{flex:none;font-size:30px;font-weight:600;line-height:1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.bgmini.up .bgclock{color:var(--gold)}
+.bgfin{flex:none;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:#3a0f24;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#ffb3a1,#ff7aa8);box-shadow:0 6px 16px rgba(255,92,138,.28);white-space:nowrap}
+.bgbar{height:4px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
+.bgbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffb3a1,#ff5c8a);transition:width .5s linear}
+.bgmore{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);animation:bgIn .22s ease-out}
+.bgtext{font-size:16px;line-height:1.45;color:var(--text);margin:0 0 10px}
+.bgtext .pname{color:#ffb3c6}
+.bgpause[disabled]{opacity:.45;cursor:default}
+@media(max-width:700px){
+  #v-game .gbottom{display:block;position:sticky;bottom:0;z-index:24;margin-top:auto;padding:6px 0 calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(13,6,16,.97) 70%,rgba(13,6,16,.72));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  #v-game .gbottom .actions{position:static;margin-top:0;padding:4px 0 2px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #v-game .bgdock{margin-top:8px}
+  body.inroom #v-game .gbottom{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  body.inroom #v-game .actions{bottom:auto}
+}
+@media(max-width:360px){
+  .bgmini{padding:10px 12px}
+  .bgrow{gap:8px}
+  .bgtitle{font-size:16.5px}
+  .bgclock{font-size:26px}
+  .bgfin{padding:9px 12px;font-size:14.5px}
+  .bghint .bghintxt{font-size:13px}
+}
