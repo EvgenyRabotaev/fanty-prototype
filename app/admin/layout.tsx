@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru">
-      <body style={{ margin: 0, background: '#0d0610' }}>{children}</body>
+      <head><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" /></head><body style={{ margin: 0, background: '#0d0610' }}>{children}</body>
     </html>
   );
 }

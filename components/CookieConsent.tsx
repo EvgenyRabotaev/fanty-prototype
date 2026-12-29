@@ -3,7 +3,7 @@
 import './cookie-consent.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { COOKIE_UI, cookieCopy, detectCookieLang, type CookieLang } from './cookie-copy';
+import { COOKIE_UI, cookieCopy, shortCookieCopy, detectCookieLang, type CookieLang } from './cookie-copy';
 import { useVariantGeo } from '../lib/use-variant-geo';
 import {
   CONSENT_EVENT_NAME,
@@ -131,6 +131,7 @@ export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionM
 
   const copy = cookieCopy(activeRegion, uiLang);
   const ui = COOKIE_UI[uiLang];
+  const shortCopy = shortCookieCopy(activeRegion, uiLang);
 
   const previewOnly = Boolean(previewRegion);
   const handleAcceptAll = () => {
@@ -248,40 +249,39 @@ export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionM
 
   return (
     <aside
-      className={'yy-cookie-banner' + (previewRegion ? ' yy-cookie-banner--preview' : '')}
+      className={
+        'yy-cookie-banner' +
+        (previewRegion ? ' yy-cookie-banner--preview' : '') +
+        (settingsOpen ? ' is-settings' : '') +
+        (copy.ccpaOptOutLabel && !settingsOpen ? ' has-ccpa' : '')
+      }
       role="dialog"
       aria-modal="false"
-      aria-label="Cookie Consent"
+      aria-label={ui.reopen}
       data-region={activeRegion}
     >
-      <div className="yy-cookie-head">
-        <div className="yy-cookie-badges">
-          <span className="yy-cookie-badge">
-            <span aria-hidden="true">{copy.flag}</span> {copy.badge}
-          </span>
-          <span className="yy-cookie-law">{copy.lawTag}</span>
-          {activeRegion === 'US' && (
-            <span className={'yy-cookie-gpc ' + (gpc ? 'is-on' : '')}>
-              GPC: {gpc ? 'ON (Auto Opt-Out)' : 'OFF'}
-            </span>
-          )}
-        </div>
-        <button
-          type="button"
-          className="yy-cookie-x"
-          aria-label={ui.close}
-          onClick={() => setBannerOpen(false)}
-        >
-          ×
-        </button>
+      <div className="yy-cookie-icon" aria-hidden="true">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 8 7.5 9.5 4.3-1.5 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="M12 16s-3.5-2.1-3.5-4.4a1.8 1.8 0 0 1 3.5-.8 1.8 1.8 0 0 1 3.5.8C15.5 13.9 12 16 12 16Z"/></svg>
+      </div>
+      <div className="yy-cookie-content">
+        <h3 className="yy-cookie-title">{shortCopy.title}</h3>
+        <p className="yy-cookie-body">{shortCopy.body}</p>
       </div>
 
-      <h3 className="yy-cookie-title">{copy.title}</h3>
-      <p className="yy-cookie-body">{copy.body}</p>
-      {copy.extraNote && <p className="yy-cookie-note">{copy.extraNote}</p>}
-
       {settingsOpen && (
-        <div className="yy-cookie-settings">
+        <div className="yy-cookie-settings" id="yy-cookie-settings">
+          <div className="yy-cookie-details">
+            <p className="yy-cookie-region">
+              <span aria-hidden="true">{copy.flag}</span> {copy.badge} · {copy.lawTag}
+              {activeRegion === 'US' && (
+                <span className={'yy-cookie-gpc ' + (gpc ? 'is-on' : '')}>
+                  {' · '}GPC: {gpc ? 'ON (Auto Opt-Out)' : 'OFF'}
+                </span>
+              )}
+            </p>
+            <p>{copy.body}</p>
+            {copy.extraNote && <p className="yy-cookie-note">{copy.extraNote}</p>}
+          </div>
           <label className="yy-cookie-row is-locked">
             <div>
               <strong>{ui.necessary}</strong>
@@ -325,7 +325,13 @@ export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionM
         </div>
       )}
 
-      <div className={'yy-cookie-actions ' + (copy.strictOptIn ? 'is-equal' : '')}>
+      <div
+        className={
+          'yy-cookie-actions ' +
+          (copy.strictOptIn ? 'is-equal ' : '') +
+          (!settingsOpen && !copy.rejectLabel ? 'is-single' : '')
+        }
+      >
         {settingsOpen ? (
           <>
             <button
@@ -346,14 +352,6 @@ export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionM
           </>
         ) : (
           <>
-            <button
-              type="button"
-              className="yy-cookie-btn yy-cookie-btn--primary"
-              data-track="cookie_accept_all"
-              onClick={handleAcceptAll}
-            >
-              {copy.acceptLabel}
-            </button>
             {copy.rejectLabel && (
               <button
                 type="button"
@@ -369,14 +367,36 @@ export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionM
             )}
             <button
               type="button"
-              className="yy-cookie-btn yy-cookie-btn--ghost"
-              data-track="cookie_settings_toggle"
-              onClick={openSettings}
+              className="yy-cookie-btn yy-cookie-btn--primary"
+              data-track="cookie_accept_all"
+              onClick={handleAcceptAll}
             >
-              {copy.settingsLabel}
+              {copy.acceptLabel}
             </button>
           </>
         )}
+      </div>
+
+      <div className="yy-cookie-tools">
+        {!settingsOpen && (
+          <button
+            type="button"
+            className="yy-cookie-settings-toggle"
+            data-track="cookie_settings_toggle"
+            aria-expanded={settingsOpen}
+            onClick={openSettings}
+          >
+            {copy.settingsLabel}
+          </button>
+        )}
+        <button
+          type="button"
+          className="yy-cookie-x"
+          aria-label={ui.close}
+          onClick={() => setBannerOpen(false)}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
       </div>
 
       {copy.ccpaOptOutLabel && !settingsOpen && (
@@ -389,7 +409,6 @@ export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionM
           {copy.ccpaOptOutLabel}
         </button>
       )}
-
     </aside>
   );
 }

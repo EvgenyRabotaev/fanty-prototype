@@ -357,6 +357,53 @@ export function cookieCopy(region: CookieRegionMode, lang: CookieLang): CookieCo
   return { ...META[region], ...TEXT[lang][region] };
 }
 
+const SHORT_COPY: Record<CookieLang, { title: string; optIn: string; russia: string; us: string }> = {
+  ru: {
+    title: 'Cookies на сайте',
+    optIn: 'Аналитика включается только с вашего согласия. Отказ не помешает играть.',
+    russia: 'Мы используем cookies и анонимную статистику. Продолжая пользоваться сайтом, вы соглашаетесь с этим.',
+    us: 'Мы используем необходимые cookies и анонимную статистику. Вы можете отключить статистику в любой момент.',
+  },
+  en: {
+    title: 'Cookies on this site',
+    optIn: 'Analytics is only enabled with your consent. You can still play if you decline.',
+    russia: 'We use cookies and anonymous statistics. By continuing to use the site, you agree to this.',
+    us: 'We use essential cookies and anonymous statistics. You can turn off statistics at any time.',
+  },
+  de: {
+    title: 'Cookies auf der Website',
+    optIn: 'Die Analyse wird nur mit Ihrer Zustimmung aktiviert. Sie können auch ohne Zustimmung spielen.',
+    russia: 'Wir verwenden Cookies und anonyme Statistiken. Wenn Sie die Website weiter nutzen, stimmen Sie dem zu.',
+    us: 'Wir verwenden notwendige Cookies und anonyme Statistiken. Sie können die Statistiken jederzeit deaktivieren.',
+  },
+  es: {
+    title: 'Cookies del sitio',
+    optIn: 'La analítica solo se activa con vuestro consentimiento. Si la rechazáis, podréis seguir jugando.',
+    russia: 'Usamos cookies y estadísticas anónimas. Al seguir usando el sitio, aceptáis este uso.',
+    us: 'Usamos cookies necesarias y estadísticas anónimas. Podéis desactivar las estadísticas en cualquier momento.',
+  },
+  fr: {
+    title: 'Cookies du site',
+    optIn: 'Les statistiques ne sont activées qu’avec votre consentement. Vous pouvez jouer même en refusant.',
+    russia: 'Nous utilisons des cookies et des statistiques anonymes. En continuant, vous acceptez cet usage.',
+    us: 'Nous utilisons des cookies nécessaires et des statistiques anonymes. Vous pouvez désactiver les statistiques à tout moment.',
+  },
+  pl: {
+    title: 'Cookies na stronie',
+    optIn: 'Analityka włącza się tylko za waszą zgodą. Możecie odmówić i nadal grać.',
+    russia: 'Używamy cookies i anonimowych statystyk. Korzystając dalej ze strony, wyrażacie na to zgodę.',
+    us: 'Używamy niezbędnych cookies i anonimowych statystyk. Możecie wyłączyć statystyki w dowolnym momencie.',
+  },
+};
+
+export function shortCookieCopy(region: CookieRegionMode, lang: CookieLang) {
+  const copy = SHORT_COPY[lang];
+  return {
+    title: copy.title,
+    body: region === 'RU_DIRECT' ? copy.russia : region === 'US' ? copy.us : copy.optIn,
+  };
+}
+
 export function detectCookieLang(): CookieLang {
   if (typeof document === 'undefined') return 'en';
   const l = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
