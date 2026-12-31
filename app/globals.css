@@ -124,6 +124,10 @@ body.scrolled .top{background:rgba(13,6,16,.72);backdrop-filter:blur(18px);-webk
 .final-cta{margin-top:90px;text-align:center;padding:60px 24px;border-radius:32px;border:1px solid rgba(255,92,138,.3);background:radial-gradient(80% 120% at 50% 0%,rgba(255,92,138,.25),rgba(139,92,246,.08) 60%,transparent)}
 .final-cta .btn{margin-top:14px}
 .foot{text-align:center;padding-top:50px;padding-bottom:50px;color:var(--muted);font-size:15.5px}.muted{opacity:.7;margin-top:4px}
+.foot-more{margin-top:10px}
+.foot-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:8px;font:400 14.5px/1.4 var(--sans);color:var(--muted);text-decoration:underline;text-decoration-color:rgba(185,163,173,.35);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.foot-link:hover{color:var(--text);text-decoration-color:currentColor}
+.foot-link:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 /* generic old components still used in other views */
 .examples{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .mini,.gcard{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px;position:relative}
