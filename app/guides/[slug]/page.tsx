@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { PSEO_GUIDES_RU_ONLY, GUIDE_UI, getGuideBySlug, getRelatedGuides } from '../../../data/pseo-guides';
 import { SITE, ogFor, BASE } from '../../../lib/seo';
 import { GuideMiniDeckWidget, GuideFaqAccordion } from '../../../components/GuideInteractiveWidgets';
+import { CookieSettingsLink } from '../../../components/CookieSettingsLink';
 
 export function generateStaticParams() {
   return PSEO_GUIDES_RU_ONLY.map((g) => ({ slug: g.slug }));
@@ -202,6 +203,7 @@ export default async function GuideArticlePage({
         <span>YesYes · {guide.category}</span>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
           <Link href="/guides/">{ui.guidesLabel}</Link>
+          <CookieSettingsLink lang={guide.lang} />
         </div>
       </footer>
     </div>

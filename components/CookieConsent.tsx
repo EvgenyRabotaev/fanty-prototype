@@ -62,6 +62,9 @@ export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionM
     }
 
     const onOpenBanner = (ev: Event) => {
+      if ((ev as CustomEvent<{ userOpened?: boolean } | null>).detail?.userOpened) {
+        userOpenedRef.current = true;
+      }
       setSettingsOpen(false);
       setBannerOpen(true);
     };
@@ -227,25 +230,7 @@ export function CookieConsent({ previewRegion }: { previewRegion?: CookieRegionM
   };
 
   const collapsed = !bannerOpen || (inGame && !consent.decided && !userOpenedRef.current);
-  if (collapsed && !previewRegion) {
-    return (
-      <button
-        type="button"
-        className="yy-cookie-reopen"
-        data-track="cookie_reopen_pill"
-        onClick={() => {
-          userOpenedRef.current = true;
-          setSettingsOpen(false);
-          setBannerOpen(true);
-        }}
-        title={ui.reopen}
-        aria-label={ui.reopen}
-      >
-        <span aria-hidden="true">🍪</span>
-        <span className="yy-cookie-reopen-label">{ui.reopen}</span>
-      </button>
-    );
-  }
+  if (collapsed && !previewRegion) return null;
 
   return (
     <aside

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { PSEO_GUIDES_RU_ONLY } from '../data/pseo-guides';
 import { BASE } from '../lib/seo';
+import { CookieSettingsLink } from './CookieSettingsLink';
 
 // RU-first MVP: the guides hub lists only the Russian guides
 export function GuidesHubClient() {
@@ -59,6 +60,7 @@ export function GuidesHubClient() {
         <span>YesYes · гайды для пар 18+</span>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
           <a href={BASE + '/'}>Игра YesYes</a>
+          <CookieSettingsLink />
         </div>
       </footer>
     </div>

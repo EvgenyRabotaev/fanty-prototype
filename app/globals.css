@@ -124,7 +124,8 @@ body.scrolled .top{background:rgba(13,6,16,.72);backdrop-filter:blur(18px);-webk
 .final-cta{margin-top:90px;text-align:center;padding:60px 24px;border-radius:32px;border:1px solid rgba(255,92,138,.3);background:radial-gradient(80% 120% at 50% 0%,rgba(255,92,138,.25),rgba(139,92,246,.08) 60%,transparent)}
 .final-cta .btn{margin-top:14px}
 .foot{text-align:center;padding-top:50px;padding-bottom:50px;color:var(--muted);font-size:15.5px}.muted{opacity:.7;margin-top:4px}
-.foot-more{margin-top:10px}
+.foot-more{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+@media(max-width:480px){.foot-more .foot-link{padding-left:8px;padding-right:8px}}
 .foot-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:8px;font:400 14.5px/1.4 var(--sans);color:var(--muted);text-decoration:underline;text-decoration-color:rgba(185,163,173,.35);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
 .foot-link:hover{color:var(--text);text-decoration-color:currentColor}
 .foot-link:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
@@ -368,10 +369,6 @@ body.inroom main{padding-bottom:64px}
   .hero .cta{gap:8px}
   .hero .cta .btn.big{padding:13px 14px;font-size:14px}
 }
-@media(min-width:641px){
-  body:has(#v-home.view.active) .yy-cookie-reopen{left:auto;right:16px}
-}
-
 /* home examples: level tabs + 3 curated cards per level */
 .extabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
 .extab{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:var(--glass);color:var(--text);font:inherit;font-size:16.5px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
@@ -406,7 +403,7 @@ body.inroom main{padding-bottom:64px}
 /* ---------- Telegram Mini App ---------- */
 html.tg-miniapp-root,body.tg-miniapp{background:#0c0811}
 body.tg-miniapp{min-height:var(--tg-viewport-stable-height,100vh);padding-bottom:env(safe-area-inset-bottom,0px)}
-body.tg-miniapp .foot,body.tg-miniapp .yy-cookie-banner,body.tg-miniapp .yy-cookie-reopen{display:none!important}
+body.tg-miniapp .foot,body.tg-miniapp .yy-cookie-banner{display:none!important}
 body.tg-miniapp .top{position:relative}
 body.tg-miniapp main{padding-top:6px}
 .rtg-invite{width:100%;margin:0 0 14px}
@@ -440,7 +437,6 @@ body.tg-miniapp .hero-ctas .tgbtn{display:none!important}
   body:has(#v-game.active) .foot{display:none!important}
   body:has(#v-game.active) .top{position:relative}
   body:has(#v-game.active) .top-in{padding-top:8px;padding-bottom:6px}
-  body:has(#v-game.active) .yy-cookie-reopen{display:none!important}
   #v-game.active{display:flex;flex-direction:column;padding:0 0 0;min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px)}
   body.tg-miniapp #v-game.active{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px)}
   body.tg-miniapp:has(#v-game.active){min-height:0}
