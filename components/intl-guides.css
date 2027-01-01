@@ -35,6 +35,12 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Form controls and disclosure elements use the surrounding site font. */
+button, input, select, textarea, summary, details, fieldset, legend, optgroup, option,
+::placeholder {
+  font-family: inherit;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -610,6 +616,7 @@ a {
 }
 
 .ig-faq-q {
+  font-family: var(--ig-sans);
   width: 100%;
   text-align: left;
   padding: 14px 16px;

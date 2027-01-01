@@ -107,7 +107,61 @@ function roundRect(
   ctx.closePath();
 }
 
-export function renderStoryCardDataUrl(opts: StoryCardOptions): string {
+const JOST_STYLESHEET = 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap';
+
+async function loadStoryFonts(text: string): Promise<void> {
+  if (!document.fonts) return;
+
+  async function ensureStylesheet() {
+    const hasJost = Array.from(document.fonts).some(
+      (f) => f.family.replace(/["']/g, '') === 'Jost'
+    );
+    if (hasJost) return;
+    let link = document.querySelector<HTMLLinkElement>('link[data-story-font="jost"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = JOST_STYLESHEET;
+      link.dataset.storyFont = 'jost';
+      document.head.appendChild(link);
+    }
+    if (link.sheet) return;
+    const pending = link;
+    await new Promise<void>((resolve) => {
+      const timer = window.setTimeout(() => resolve(), 5000);
+      const done = () => {
+        window.clearTimeout(timer);
+        resolve();
+      };
+      pending.addEventListener('load', done, { once: true });
+      pending.addEventListener('error', done, { once: true });
+    });
+  }
+
+  try {
+    await ensureStylesheet();
+    await Promise.all(
+      [400, 500, 600, 700].map((weight) =>
+        document.fonts.load(String(weight) + " 32px \"Jost\"", 'YesYes АБВ абв ' + text)
+      )
+    );
+    await document.fonts.ready;
+  } catch {
+    // Render with fallback fonts if the web font is unavailable.
+  }
+}
+
+export async function renderStoryCardDataUrl(opts: StoryCardOptions): Promise<string> {
+  const text = [
+    opts.eyebrow, opts.eyebrow.toUpperCase(), opts.title, opts.subtitle,
+    opts.namesLine || '', opts.badgeText, opts.metricLabel,
+    opts.metricLabel.toUpperCase(), opts.metricValue, ...opts.tags, opts.footerNote,
+  ].join(' ');
+  await loadStoryFonts(text);
+  return drawStoryCardDataUrl(opts);
+}
+
+function drawStoryCardDataUrl(opts: StoryCardOptions): string {
   const W = 1080;
   const H = 1920;
   const canvas = document.createElement('canvas');
@@ -154,19 +208,19 @@ export function renderStoryCardDataUrl(opts: StoryCardOptions): string {
   ctx.stroke();
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 28px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '700 28px "Jost", system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('YESYES · 18+ COUPLES', W / 2, 172);
 
   // Eyebrow
   ctx.fillStyle = p.accent;
-  ctx.font = '700 30px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '700 30px "Jost", system-ui, sans-serif';
   ctx.fillText(opts.eyebrow.toUpperCase(), W / 2, 310);
 
   // Names line
   if (opts.namesLine) {
     ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
-    ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
+    ctx.font = '600 44px "Jost", system-ui, sans-serif';
     ctx.fillText(opts.namesLine, W / 2, 392);
   }
 
@@ -187,16 +241,16 @@ export function renderStoryCardDataUrl(opts: StoryCardOptions): string {
   ctx.stroke();
 
   ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-  ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '600 24px "Jost", system-ui, sans-serif';
   ctx.fillText(opts.metricLabel.toUpperCase(), W / 2, 572);
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 66px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '700 66px "Jost", system-ui, sans-serif';
   ctx.fillText(opts.metricValue, W / 2, 646);
 
   // Title
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 72px "Cormorant Garamond", Georgia, serif';
+  ctx.font = '700 72px "Jost", system-ui, sans-serif';
   const titleLines = wrapText(ctx, opts.title, W - 300, 3);
   let y = 780;
   for (const l of titleLines) {
@@ -206,7 +260,7 @@ export function renderStoryCardDataUrl(opts: StoryCardOptions): string {
 
   // Subtitle
   ctx.fillStyle = 'rgba(241, 236, 245, 0.85)';
-  ctx.font = '400 34px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '400 34px "Jost", system-ui, sans-serif';
   const subLines = wrapText(ctx, opts.subtitle, W - 320, 4);
   y += 26;
   for (const l of subLines) {
@@ -217,7 +271,7 @@ export function renderStoryCardDataUrl(opts: StoryCardOptions): string {
   // Tags row
   const tagY = 1230;
   const shownTags = opts.tags.slice(0, 3);
-  ctx.font = '600 26px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '600 26px "Jost", system-ui, sans-serif';
   const widths = shownTags.map((t) => Math.max(180, ctx.measureText(t).width + 52));
   const totalW = widths.reduce((a, b) => a + b, 0) + (shownTags.length - 1) * 18;
   let tx = (W - totalW) / 2;
@@ -236,20 +290,20 @@ export function renderStoryCardDataUrl(opts: StoryCardOptions): string {
 
   // Badge pill inside bottom of card
   ctx.fillStyle = p.accent;
-  ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '700 26px "Jost", system-ui, sans-serif';
   ctx.fillText(opts.badgeText, W / 2, 1372);
 
   // Footer CTA
   ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-  ctx.font = '500 30px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '500 30px "Jost", system-ui, sans-serif';
   ctx.fillText(opts.footerNote, W / 2, 1620);
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 42px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '700 42px "Jost", system-ui, sans-serif';
   ctx.fillText('yesyesgame.app', W / 2, 1692);
 
   ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-  ctx.font = '500 24px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '500 24px "Jost", system-ui, sans-serif';
   ctx.fillText('NO SPOILERS · PRIVATE BY DESIGN', W / 2, 1756);
 
   return canvas.toDataURL('image/png');

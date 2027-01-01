@@ -1,5 +1,12 @@
-.adm{max-width:1180px;margin:0 auto;padding:24px 18px 60px;color:#f7eef0;font:15px/1.55 "Plus Jakarta Sans",Inter,system-ui,-apple-system,sans-serif}
+.adm{max-width:1180px;margin:0 auto;padding:24px 18px 60px;color:#f7eef0;font:15px/1.55 "Jost",system-ui,-apple-system,sans-serif}
+html,body{font-family:"Jost",system-ui,-apple-system,sans-serif}
 .adm *{box-sizing:border-box}
+/* Form controls and disclosure elements use the surrounding site font. */
+button, input, select, textarea, summary, details, fieldset, legend, optgroup, option,
+::placeholder {
+  font-family: inherit;
+}
+
 .adm-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:18px}
 .adm-eyebrow{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffb9cf}
 .adm h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
